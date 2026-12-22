@@ -55,7 +55,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </nav>
 
       <ProductDetail key={product.id} product={product}>
-        <div className="mt-10 border-t border-gold/40">
+        <div className="mt-10 border-t border-gold/30">
           <Accordion title="Weave & 30 Sifir Specs" open>
             <dl className="grid grid-cols-[7rem_1fr] gap-y-2.5">
               {specs.map(([term, value]) => (
@@ -95,7 +95,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </div>
       </ProductDetail>
 
-      <section aria-labelledby="more" className="mt-24 border-t border-gold/40 pt-14 lg:mt-32">
+      <section aria-labelledby="more" className="mt-20 border-t border-gold/30 pt-20 lg:mt-28 lg:pt-28">
         <h2 id="more" className="mb-10 text-4xl">
           More from the loom
         </h2>

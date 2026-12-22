@@ -4,20 +4,30 @@ import Link from "next/link";
 import { useState } from "react";
 import { useBag } from "@/context/BagContext";
 import { leadTimeLabel, type Product } from "@/data/products";
+import { useAttire } from "@/hooks/useAttire";
 import { formatRM } from "@/lib/format";
-import { ProductImage } from "./ProductImage";
+import { ProductGallery } from "./ProductGallery";
 import { ThreadSelector } from "./ProductOptions";
 import { CloseButton, Sheet } from "./Sheet";
 
 export function QuickView({ product, open, onClose }: { product: Product; open: boolean; onClose: () => void }) {
   const { addItem } = useBag();
   const [thread, setThread] = useState(product.threads[0]);
+  const [view, setView] = useState(0);
+  const attire = useAttire(product);
 
   return (
     <Sheet open={open} onClose={onClose} label={`Quick view: ${product.name}`} side="center">
       <div className="grid md:grid-cols-2">
-        <div className="relative aspect-3/2 md:aspect-auto md:min-h-136">
-          <ProductImage product={product} image={product.images[1]} thread={thread} />
+        <div className="p-4 md:p-6 md:pr-0">
+          <ProductGallery
+            product={product}
+            thread={thread}
+            attire={attire}
+            index={view}
+            onIndexChange={setView}
+            className="aspect-4/5"
+          />
         </div>
         <div className="flex flex-col p-6 pt-3 sm:p-8 sm:pt-5">
           <div className="flex justify-end">
@@ -42,7 +52,7 @@ export function QuickView({ product, open, onClose }: { product: Product; open: 
           >
             Add to Bag
           </button>
-          <Link href={`/products/${product.slug}`} className="link mt-5 self-start text-sm" onClick={onClose}>
+          <Link href={`/products/${product.slug}`} className="link-line mt-5 self-start text-sm" onClick={onClose}>
             View full details
           </Link>
         </div>

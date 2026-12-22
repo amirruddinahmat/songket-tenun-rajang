@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export function Accordion({ title, open, children }: { title: string; open?: boolean; children: ReactNode }) {
   return (
-    <details open={open} className="group border-b border-gold/40">
+    <details open={open} className="group border-b border-gold/30">
       <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-3 font-medium">
         {title}
         <svg

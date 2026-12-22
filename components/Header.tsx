@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useBag } from "@/context/BagContext";
 import { NAV_LINKS } from "@/lib/nav";
+import { BrandLogo } from "./BrandLogo";
 import { SearchSheet } from "./SearchSheet";
 import { CloseButton, Sheet } from "./Sheet";
 
@@ -16,19 +17,29 @@ const icon = {
   "aria-hidden": true,
 } as const;
 
+const onScroll = (notify: () => void) => {
+  window.addEventListener("scroll", notify, { passive: true });
+  return () => window.removeEventListener("scroll", notify);
+};
+
 export function Header() {
+  const scrolled = useSyncExternalStore(onScroll, () => window.scrollY > 24, () => false);
   const { count, openBag, isOpen } = useBag();
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
-  const button = "relative grid size-11 place-items-center";
+  const button = "relative grid size-11 shrink-0 place-items-center";
 
   return (
     <>
       <p className="on-dark bg-forest px-4 py-2.5 text-center text-xs leading-relaxed text-silk">
         Complimentary insured courier across Semenanjung, Sabah &amp; Sarawak on orders above RM&nbsp;1,500
       </p>
-      <header className="sticky top-0 z-30 border-b border-gold/40 bg-silk">
-        <div className="shell flex h-16 items-center justify-between gap-4 lg:h-20">
+      <header
+        className={`sticky top-0 z-30 border-b transition-colors duration-500 ease-atelier ${
+          scrolled ? "border-gold/30 bg-silk/95 backdrop-blur-sm" : "border-transparent bg-transparent"
+        }`}
+      >
+        <div className="shell flex h-20 items-center justify-between gap-1 lg:gap-4">
           <button
             type="button"
             className={`${button} -ml-2.5 lg:hidden`}
@@ -42,19 +53,19 @@ export function Header() {
             </svg>
           </button>
 
-          <Link href="/" className="font-serif text-xl leading-none font-semibold whitespace-nowrap sm:text-2xl">
-            Songket Tenun Rajang
+          <Link href="/" className="flex min-h-11 items-center">
+            <BrandLogo variant="header" />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex gap-5 text-[0.8125rem] xl:gap-8 xl:text-sm">
+            <ul className="flex gap-4 text-[0.8125rem] xl:gap-7">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="block py-3 whitespace-nowrap underline decoration-transparent decoration-1 underline-offset-8 transition-colors hover:decoration-gold"
+                    className="block py-3 whitespace-nowrap"
                   >
-                    {l.label}
+                    <span className="link-quiet">{l.label}</span>
                   </Link>
                 </li>
               ))}

@@ -116,7 +116,7 @@ export function CheckoutForm({ onBack, onComplete }: { onBack: () => void; onCom
         )}
       </div>
 
-      <footer className="border-t border-gold/40 px-6 py-5">
+      <footer className="border-t border-gold/30 px-6 py-5">
         <dl className="grid grid-cols-[1fr_auto] gap-y-1.5 text-sm tabular-nums">
           <dt>Subtotal</dt>
           <dd className="text-right">{formatRM(subtotal)}</dd>
