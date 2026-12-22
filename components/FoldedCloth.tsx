@@ -1,27 +1,26 @@
+import type { ComponentProps } from "react";
 import { WovenTexture } from "./WovenTexture";
 
-/** Hero picture: one cloth, its corner turned back to show the finished reverse. */
-export function FoldedCloth({ className = "" }: { className?: string }) {
-  const cloth = {
-    pattern: "bunga-tabur",
-    ground: "#43171F",
-    thread: "#C9A562",
-    span: 150,
-    className: "size-full",
-  } as const;
+/** A cloth with its lower corner turned back to show the reverse face. Decorative: label it from the parent. */
+export function FoldedCloth({
+  fold,
+  animate = false,
+  className = "",
+  ...cloth
+}: Omit<ComponentProps<typeof WovenTexture>, "reverse"> & {
+  /** Size of the turned corner as a percentage of the width */
+  fold: number;
+  animate?: boolean;
+}) {
   return (
-    <div
-      role="img"
-      aria-label="Maroon songket scattered with gold blossoms, one corner turned back to show a gold reverse with maroon blossoms"
-      className={`@container ${className}`}
-    >
-      <div className="fold relative size-full">
+    <div className={`@container ${className}`}>
+      <div className={`fold size-full ${animate ? "fold-animate" : ""}`} style={{ "--fold": `${fold}cqw` } as React.CSSProperties}>
         <div className="fold-front absolute inset-0">
-          <WovenTexture {...cloth} />
+          <WovenTexture {...cloth} className="size-full" />
         </div>
         <div className="fold-flap absolute inset-0">
           <div className="fold-reverse size-full">
-            <WovenTexture {...cloth} view="reverse" />
+            <WovenTexture {...cloth} reverse className="size-full" />
           </div>
         </div>
       </div>

@@ -29,7 +29,7 @@ function BagContents() {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex items-center justify-between border-b border-gold/40 px-6 py-3">
+      <header className="flex items-center justify-between border-b border-gold/30 px-6 py-3">
         <h2 className="text-2xl">
           {TITLES[step]}
           {step === "bag" && count > 0 && <span className="ml-2 font-sans text-sm text-taupe tabular-nums">({count})</span>}
@@ -105,7 +105,7 @@ function Lines({ onCheckout }: { onCheckout: () => void }) {
         {lines.map(({ key, product, thread, quantity }) => (
           <li key={key} className="flex gap-4 py-5">
             <div className="relative h-28 w-22 shrink-0 overflow-hidden bg-linen">
-              <ProductImage product={product} image={product.images[0]} thread={thread} sizes="6rem" />
+              <ProductImage product={product} view="drape" thread={thread} sizes="6rem" />
             </div>
             <div className="min-w-0 flex-1">
               <h3 className="text-lg leading-tight">
@@ -136,7 +136,7 @@ function Lines({ onCheckout }: { onCheckout: () => void }) {
           </li>
         ))}
       </ul>
-      <footer className="border-t border-gold/40 px-6 py-5">
+      <footer className="border-t border-gold/30 px-6 py-5">
         <p className="flex justify-between font-medium">
           <span>Subtotal</span>
           <span className="tabular-nums">{formatRM(subtotal)}</span>

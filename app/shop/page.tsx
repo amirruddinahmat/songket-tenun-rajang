@@ -71,7 +71,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
 
   return (
     <div className="shell py-12 lg:py-16">
-      <h1 className="text-5xl sm:text-6xl">{category?.name ?? "The collection"}</h1>
+      <h1 className="text-4xl sm:text-5xl">{category?.name ?? "The collection"}</h1>
       {q && (
         <p className="mt-4 text-taupe">
           Results for “{q}”.{" "}
@@ -81,14 +81,14 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
         </p>
       )}
 
-      <div className="mt-8 border-y border-gold/40 lg:mt-12">
+      <div className="mt-8 border-y border-gold/30 lg:mt-12">
         <nav aria-label="Filter by category">
           <ul className="flex flex-wrap gap-x-7">
             {filterLink("All", !category, href({ category: undefined }))}
             {CATEGORIES.map((c) => filterLink(c.name, c === category, href({ category: c.slug })))}
           </ul>
         </nav>
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-gold/40 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-gold/30 py-2">
           <nav aria-label="Filter by availability">
             <ul className="flex flex-wrap gap-x-7">
               {filterLink("Any availability", !availability, href({ availability: undefined }))}

@@ -23,13 +23,27 @@ export interface ThreadOption {
   hex: string;
 }
 
-export type ImageView = "drape" | "macro" | "reverse";
+/** The three views every piece is shown in, in gallery order */
+export type ProductView = "drape" | "macro" | "worn";
+export const VIEWS: { id: ProductView; label: string }[] = [
+  { id: "drape", label: "Full drape" },
+  { id: "macro", label: "Macro weave" },
+  { id: "worn", label: "Worn on figure" },
+];
 
-export interface ProductImage {
-  view: ImageView;
+export type SilhouetteId = "teluk-belanga" | "baju-kurung" | "baju-kebaya";
+export interface Silhouette {
+  id: SilhouetteId;
   label: string;
-  /** Path under /public. When set, the photograph replaces the woven placeholder. */
-  src?: string;
+  /** For the tight space inside the picture frame */
+  short: string;
+}
+
+export interface AttireSwatch {
+  name: string;
+  hex: string;
+  /** Curator's recommendation, tagged "Atelier Pick" */
+  pick?: boolean;
 }
 
 export interface Product {
@@ -53,16 +67,29 @@ export interface Product {
   threads: [ThreadOption, ...ThreadOption[]];
   placeholder: { pattern: WeavePattern; ground: string };
   /** First image must be the drape, second the macro */
-  images: [ProductImage, ProductImage, ...ProductImage[]];
+  /** Fabric tones for the outfit worn with the piece. The first, always tonal, is the default. */
+  attire: [AttireSwatch, ...AttireSwatch[]];
+  /** Photograph paths under /public. The illustration shows until the file exists. */
+  media: Record<ProductView, string>;
 }
 
 const EMAS: ThreadOption = { id: "emas", name: "Emas (gold)", hex: "#C9A562" };
 const PERAK: ThreadOption = { id: "perak", name: "Perak (silver)", hex: "#C6C8C4" };
 const SUASA: ThreadOption = { id: "suasa", name: "Suasa (rose gold)", hex: "#C08A6A" };
 
-const drape: ProductImage = { view: "drape", label: "Full drape" };
-const macro: ProductImage = { view: "macro", label: "Macro thread close-up" };
-const reverse: ProductImage = { view: "reverse", label: "Reverse face" };
+const IVORY: AttireSwatch = { name: "Warm Ivory", hex: "#F4EFE6" };
+const SAND: AttireSwatch = { name: "Champagne Sand", hex: "#E6DAC3" };
+const TAUPE: AttireSwatch = { name: "Soft Taupe", hex: "#C8B9A6" };
+const FOREST: AttireSwatch = { name: "Forest-Indigo", hex: "#1F2D2A", pick: true };
+const MAROON: AttireSwatch = { name: "Royal Maroon", hex: "#5A1E24", pick: true };
+const ESPRESSO: AttireSwatch = { name: "Espresso Charcoal", hex: "#2A2623", pick: true };
+const CELADON: AttireSwatch = { name: "Sage Celadon", hex: "#7D8B7A", pick: true };
+
+const media = (slug: string): Product["media"] => ({
+  drape: `/images/products/${slug}-drape.webp`,
+  macro: `/images/products/${slug}-macro.webp`,
+  worn: `/images/products/${slug}-worn.webp`,
+});
 
 export const products: Product[] = [
   {
@@ -81,7 +108,8 @@ export const products: Product[] = [
     reversible: true,
     threads: [EMAS, PERAK],
     placeholder: { pattern: "bunga-tabur", ground: "#43171F" },
-    images: [drape, macro, reverse],
+    attire: [IVORY, SAND, MAROON, ESPRESSO, FOREST],
+    media: media("sampin-tenun-rajang-bunga-tabur-klasik"),
   },
   {
     id: "str-002",
@@ -99,7 +127,8 @@ export const products: Product[] = [
     reversible: false,
     threads: [EMAS, SUASA, PERAK],
     placeholder: { pattern: "bunga-raya", ground: "#1C2A44" },
-    images: [drape, macro],
+    attire: [SAND, IVORY, FOREST, CELADON, ESPRESSO],
+    media: media("kain-songket-rajang-bunga-raya-eksklusif"),
   },
   {
     id: "str-003",
@@ -117,7 +146,8 @@ export const products: Product[] = [
     reversible: true,
     threads: [EMAS, PERAK, SUASA],
     placeholder: { pattern: "pucuk-rebung", ground: "#2C3D31" },
-    images: [drape, macro, reverse],
+    attire: [IVORY, TAUPE, CELADON, FOREST, MAROON],
+    media: media("selendang-tenun-rajang-pucuk-rebung"),
   },
   {
     id: "str-004",
@@ -135,7 +165,8 @@ export const products: Product[] = [
     reversible: true,
     threads: [EMAS, PERAK],
     placeholder: { pattern: "jong-sarat", ground: "#2B1B2B" },
-    images: [drape, macro, { ...reverse, label: "Malam (night) face" }],
+    attire: [TAUPE, IVORY, MAROON, ESPRESSO, CELADON],
+    media: media("kain-songket-belatak-jong-sarat-istana"),
   },
   {
     id: "str-005",
@@ -156,7 +187,8 @@ export const products: Product[] = [
       { ...SUASA, hex: "#A0674A" },
     ],
     placeholder: { pattern: "tabur-penuh", ground: "#EDE4D0" },
-    images: [drape, macro],
+    attire: [SAND, IVORY, MAROON, FOREST, CELADON],
+    media: media("set-pengantin-diraja-bunga-tabur-penuh"),
   },
   {
     id: "str-006",
@@ -174,13 +206,31 @@ export const products: Product[] = [
     reversible: true,
     threads: [EMAS, PERAK],
     placeholder: { pattern: "jalur", ground: "#3A2B20" },
-    images: [drape, macro, reverse],
+    attire: [SAND, IVORY, ESPRESSO, FOREST, CELADON],
+    media: media("sampin-tenun-rajang-corak-jalur-melanau"),
   },
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
 export const getProductById = (id: string) => products.find((p) => p.id === id);
+
+const TELUK_BELANGA: Silhouette = { id: "teluk-belanga", label: "Baju Melayu Teluk Belanga", short: "Teluk Belanga" };
+const KURUNG: Silhouette = { id: "baju-kurung", label: "Baju Kurung Klasik", short: "Kurung" };
+const KEBAYA: Silhouette = { id: "baju-kebaya", label: "Baju Kebaya", short: "Kebaya" };
+
+const SILHOUETTES: Record<Category, [Silhouette, ...Silhouette[]]> = {
+  Sampin: [TELUK_BELANGA],
+  "Kain Sarung": [KURUNG, KEBAYA],
+  Selendang: [KURUNG, KEBAYA],
+  "Bridal & Bespoke": [
+    { ...TELUK_BELANGA, label: "Groom, Teluk Belanga", short: "Groom" },
+    { ...KURUNG, label: "Bride, Baju Kurung", short: "Bride, Kurung" },
+    { ...KEBAYA, label: "Bride, Baju Kebaya", short: "Bride, Kebaya" },
+  ],
+};
+
+export const silhouettesFor = (p: Product) => SILHOUETTES[p.category];
 
 export function searchProducts(query: string, list: Product[] = products) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);

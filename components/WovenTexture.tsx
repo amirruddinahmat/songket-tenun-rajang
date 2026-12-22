@@ -1,20 +1,36 @@
 import { useId } from "react";
-import type { ImageView, WeavePattern } from "@/data/products";
+import type { WeavePattern } from "@/data/products";
 import { BORDER, WEAVES, type WeaveTile } from "@/lib/weave";
 
 interface Props {
   pattern: WeavePattern;
   ground: string;
   thread: string;
-  view?: ImageView;
+  view?: "drape" | "macro";
+  /** Show the other face: the metal becomes the ground and the ground draws the motif */
+  reverse?: boolean;
   /** Threads across the picture: fewer = closer */
   span?: number;
   className?: string;
 }
 
-function Tile({ id, tile, x = 0, y, fill }: { id: string; tile: WeaveTile; x?: number; y: number; fill: string }) {
+export function Tile({
+  id,
+  tile,
+  x = 0,
+  y,
+  fill,
+  scale = 1,
+}: {
+  id: string;
+  tile: WeaveTile;
+  x?: number;
+  y: number;
+  fill: string;
+  scale?: number;
+}) {
   return (
-    <pattern id={id} width={tile.w} height={tile.h} x={x} y={y} patternUnits="userSpaceOnUse">
+    <pattern id={id} width={tile.w} height={tile.h} x={x} y={y} patternUnits="userSpaceOnUse" patternTransform={`scale(${scale})`}>
       <path d={tile.even} fill={fill} />
       <path d={tile.odd} fill={fill} opacity={0.8} />
     </pattern>
@@ -22,14 +38,13 @@ function Tile({ id, tile, x = 0, y, fill }: { id: string; tile: WeaveTile; x?: n
 }
 
 /** Woven stand-in for photography. Decorative: label it from the parent. */
-export function WovenTexture({ pattern, ground, thread, view = "drape", span, className }: Props) {
+export function WovenTexture({ pattern, ground, thread, view = "drape", reverse = false, span, className }: Props) {
   const id = useId();
   const close = view === "macro";
   const width = span ?? (close ? 34 : 120);
   const height = width * 1.25;
-  // on the reverse face the metal becomes the ground, and the ground draws the motif
-  const base = view === "reverse" ? thread : ground;
-  const motif = view === "reverse" ? ground : thread;
+  const base = reverse ? thread : ground;
+  const motif = reverse ? ground : thread;
   const footY = height - BORDER.h;
   const weave = WEAVES[pattern];
   // whole threads only, so the macro strand overlay stays on the grid

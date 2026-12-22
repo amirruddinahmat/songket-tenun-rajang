@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 interface Props {
   open: boolean;
@@ -10,15 +10,24 @@ interface Props {
   children: ReactNode;
 }
 
+/** Matches --duration-sheet in globals.css, with a little slack */
+const EXIT_MS = 500;
+
 /** Native modal dialog: the browser handles focus containment, Escape and focus return. */
 export function Sheet({ open, onClose, label, side, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  // contents stay mounted while the sheet slides away
+  const [mounted, setMounted] = useState(open);
+  if (open && !mounted) setMounted(true);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
+    if (open) return;
+    if (dialog.open) dialog.close();
+    const timer = setTimeout(() => setMounted(false), EXIT_MS);
+    return () => clearTimeout(timer);
   }, [open]);
 
   return (
@@ -31,7 +40,7 @@ export function Sheet({ open, onClose, label, side, children }: Props) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      {open && children}
+      {mounted && children}
     </dialog>
   );
 }

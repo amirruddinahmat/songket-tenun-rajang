@@ -55,7 +55,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
           <li key={p.id} className="border-b border-gold/30">
             <Link href={`/products/${p.slug}`} onClick={onClose} className="flex items-center gap-4 py-3">
               <span className="relative block h-16 w-13 shrink-0 overflow-hidden">
-                <ProductImage product={p} image={p.images[0]} sizes="4rem" />
+                <ProductImage product={p} view="drape" sizes="4rem" />
               </span>
               <span className="flex-1 font-serif text-lg leading-tight">{p.name}</span>
               <span className="text-sm whitespace-nowrap tabular-nums">{formatRM(p.price)}</span>

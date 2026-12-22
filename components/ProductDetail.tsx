@@ -2,60 +2,60 @@
 
 import { useState, type ReactNode } from "react";
 import { useBag } from "@/context/BagContext";
-import type { Product } from "@/data/products";
+import { silhouettesFor, VIEWS, type Product } from "@/data/products";
+import { useAttire } from "@/hooks/useAttire";
 import { formatRM } from "@/lib/format";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { AttireStudio } from "./AttireStudio";
 import { AvailabilityBadge } from "./AvailabilityBadge";
-import { ProductImage } from "./ProductImage";
+import { ProductGallery } from "./ProductGallery";
 import { QuantityStepper, ThreadSelector } from "./ProductOptions";
 
-/** Gallery and purchase controls share the chosen thread, so the cloth recolours with it. */
+/** Gallery, studio and purchase controls share the chosen thread and outfit, so every view recolours together. */
 export function ProductDetail({ product, children }: { product: Product; children: ReactNode }) {
   const { addItem } = useBag();
   const [thread, setThread] = useState(product.threads[0]);
   const [quantity, setQuantity] = useState(1);
   const [active, setActive] = useState(0);
+  const attire = useAttire(product);
+  // choosing an outfit beside the gallery brings the worn view forward
+  const showWorn = <T,>(set: (value: T) => void) => (value: T) => {
+    set(value);
+    setActive(VIEWS.length - 1);
+  };
+  const outfit = attire.chosen
+    ? `${silhouettesFor(product).find((s) => s.id === attire.silhouette)?.label}, ${attire.tone} (${attire.hex})`
+    : undefined;
   const add = () => addItem(product.id, thread.id, quantity);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+    <div className="grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
       <section aria-label="Gallery" className="lg:sticky lg:top-28 lg:self-start">
-        <div className="relative aspect-4/5 overflow-hidden bg-linen lg:aspect-auto lg:h-[min(44rem,calc(100dvh-20rem))]">
-          <ProductImage
-            product={product}
-            image={product.images[active]}
-            thread={thread}
-            tag
-            sizes="(min-width: 64rem) 55vw, 100vw"
-          />
-        </div>
-        <div className="mt-4 flex items-start gap-4">
-          {product.images.map((image, i) => (
-            <button
-              key={image.view}
-              type="button"
-              aria-pressed={i === active}
-              onClick={() => setActive(i)}
-              className="group w-24 text-left text-xs leading-snug text-taupe aria-pressed:text-ink"
-            >
-              <span className="relative mb-2 block aspect-square overflow-hidden group-aria-pressed:outline group-aria-pressed:outline-offset-3 group-aria-pressed:outline-gold">
-                <ProductImage product={product} image={image} thread={thread} sizes="6rem" />
-              </span>
-              {image.label}
-            </button>
-          ))}
-        </div>
+        <ProductGallery
+          product={product}
+          thread={thread}
+          attire={attire}
+          index={active}
+          onIndexChange={setActive}
+          sizes="(min-width: 64rem) 58vw, 100vw"
+          className="aspect-4/5 lg:aspect-auto lg:h-[min(50rem,calc(100dvh-13rem))]"
+        />
       </section>
 
       <div>
         <AvailabilityBadge availability={product.availability} />
-        <h1 className="mt-4 text-4xl leading-[1.05] sm:text-5xl">{product.name}</h1>
+        <h1 className="mt-4 text-4xl leading-[1.08]">{product.name}</h1>
         <p className="mt-3 text-taupe">{product.motif}</p>
-        <p className="mt-5 text-2xl font-medium tabular-nums">{formatRM(product.price)}</p>
+        <p className="mt-5 text-xl tabular-nums">{formatRM(product.price)}</p>
         <p className="mt-6 max-w-prose leading-relaxed text-taupe">{product.description}</p>
 
         <div className="mt-8 space-y-7">
           <ThreadSelector threads={product.threads} value={thread} onChange={setThread} />
+          <AttireStudio
+            product={product}
+            thread={thread}
+            attire={{ ...attire, setHex: showWorn(attire.setHex), setSilhouette: showWorn(attire.setSilhouette) }}
+          />
           <div>
             <p className="mb-3 text-sm font-medium">Quantity</p>
             <QuantityStepper value={quantity} onChange={setQuantity} />
@@ -67,7 +67,7 @@ export function ProductDetail({ product, children }: { product: Product; childre
             </button>
             <a
               className="btn btn-outline"
-              href={whatsappUrl(product, thread, quantity)}
+              href={whatsappUrl(product, thread, quantity, outfit)}
               target="_blank"
               rel="noopener noreferrer"
             >
