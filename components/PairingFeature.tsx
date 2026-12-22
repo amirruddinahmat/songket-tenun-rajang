@@ -9,7 +9,7 @@ import { ProductGallery } from "./ProductGallery";
 const WORN = VIEWS.findIndex((v) => v.id === "worn");
 const piece = getProduct("kain-songket-rajang-bunga-raya-eksklusif")!;
 
-/** Home page lookbook spread that opens on the worn view, with live outfit controls */
+/** Home page lookbook spread that opens on the worn view, with its look toggle and palette */
 export function PairingFeature() {
   const [view, setView] = useState(WORN);
   const attire = useAttire(piece);
@@ -20,21 +20,23 @@ export function PairingFeature() {
           Begin with the cloth you will wear
         </h2>
         <p className="mt-6 max-w-md leading-relaxed text-taupe">
-          Choose the colour of your baju Melayu, baju kurung or kebaya and see the songket against it. We suggest tonal ivory and sand
-          first, then a few deeper shades picked for each thread.
+          Bring us the colour of your baju Melayu, baju kurung or kebaya. For every piece we suggest tonal ivory and sand first,
+          then a few deeper shades picked for its thread.
         </p>
         <Link href={`/products/${piece.slug}`} className="link-line mt-8 text-sm">
           See the Bunga Raya Eksklusif
         </Link>
       </div>
-      <ProductGallery
-        product={piece}
-        attire={attire}
-        index={view}
-        onIndexChange={setView}
-        sizes="(min-width: 64rem) 60vw, 100vw"
-        className="aspect-4/5 lg:aspect-square"
-      />
+      <div className="w-full max-w-[40rem] lg:justify-self-end">
+        <ProductGallery
+          product={piece}
+          attire={attire}
+          index={view}
+          onIndexChange={setView}
+          sizes="(min-width: 64rem) 40rem, 100vw"
+          className="aspect-3/4"
+        />
+      </div>
     </div>
   );
 }

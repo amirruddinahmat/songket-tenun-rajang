@@ -31,12 +31,17 @@ export const VIEWS: { id: ProductView; label: string }[] = [
   { id: "worn", label: "Worn on figure" },
 ];
 
-export type SilhouetteId = "teluk-belanga" | "baju-kurung" | "baju-kebaya";
-export interface Silhouette {
-  id: SilhouetteId;
+export type LookId = "baju-melayu" | "baju-kurung" | "kebaya-selendang";
+
+/** A styling image for the "Worn on figure" view, shared by every piece in a category */
+export interface Look {
+  id: LookId;
   label: string;
-  /** For the tight space inside the picture frame */
+  /** For the toggle on the picture */
   short: string;
+  /** Path under /public */
+  src: string;
+  alt: string;
 }
 
 export interface AttireSwatch {
@@ -67,10 +72,10 @@ export interface Product {
   threads: [ThreadOption, ...ThreadOption[]];
   placeholder: { pattern: WeavePattern; ground: string };
   /** First image must be the drape, second the macro */
-  /** Fabric tones for the outfit worn with the piece. The first, always tonal, is the default. */
+  /** Fabric tones that pair well with the piece. The first, always tonal, is the default. */
   attire: [AttireSwatch, ...AttireSwatch[]];
-  /** Photograph paths under /public. The illustration shows until the file exists. */
-  media: Record<ProductView, string>;
+  /** Photograph paths under /public. The woven illustration shows until the file exists. */
+  media: Record<"drape" | "macro", string>;
 }
 
 const EMAS: ThreadOption = { id: "emas", name: "Emas (gold)", hex: "#C9A562" };
@@ -88,7 +93,6 @@ const CELADON: AttireSwatch = { name: "Sage Celadon", hex: "#7D8B7A", pick: true
 const media = (slug: string): Product["media"] => ({
   drape: `/images/products/${slug}-drape.webp`,
   macro: `/images/products/${slug}-macro.webp`,
-  worn: `/images/products/${slug}-worn.webp`,
 });
 
 export const products: Product[] = [
@@ -215,22 +219,40 @@ export const getProduct = (slug: string) => products.find((p) => p.slug === slug
 
 export const getProductById = (id: string) => products.find((p) => p.id === id);
 
-const TELUK_BELANGA: Silhouette = { id: "teluk-belanga", label: "Baju Melayu Teluk Belanga", short: "Teluk Belanga" };
-const KURUNG: Silhouette = { id: "baju-kurung", label: "Baju Kurung Klasik", short: "Kurung" };
-const KEBAYA: Silhouette = { id: "baju-kebaya", label: "Baju Kebaya", short: "Kebaya" };
+const BAJU_MELAYU: Look = {
+  id: "baju-melayu",
+  label: "Baju Melayu Cekak Musang",
+  short: "Baju Melayu",
+  src: "/images/products/model-baju-melayu.jpg.JPEG",
+  alt: "Ivory baju Melayu with a navy and gold songket sampin tied at the waist",
+};
+const BAJU_KURUNG: Look = {
+  id: "baju-kurung",
+  label: "Baju Kurung",
+  short: "Kurung",
+  src: "/images/products/model-baju-kurung.jpg.JPEG",
+  alt: "Champagne baju kurung over an ivory and gold songket kain sarung",
+};
+const KEBAYA_SELENDANG: Look = {
+  id: "kebaya-selendang",
+  label: "Baju Kebaya with Selendang",
+  short: "Kebaya",
+  src: "/images/products/model-kebaya-selendang.jpg.JPEG",
+  alt: "Lace-edged baju kebaya with a songket kain sarung and a songket selendang over one shoulder",
+};
 
-const SILHOUETTES: Record<Category, [Silhouette, ...Silhouette[]]> = {
-  Sampin: [TELUK_BELANGA],
-  "Kain Sarung": [KURUNG, KEBAYA],
-  Selendang: [KURUNG, KEBAYA],
+const LOOKS: Record<Category, [Look, ...Look[]]> = {
+  Sampin: [BAJU_MELAYU],
+  "Kain Sarung": [BAJU_KURUNG, KEBAYA_SELENDANG],
+  Selendang: [KEBAYA_SELENDANG],
   "Bridal & Bespoke": [
-    { ...TELUK_BELANGA, label: "Groom, Teluk Belanga", short: "Groom" },
-    { ...KURUNG, label: "Bride, Baju Kurung", short: "Bride, Kurung" },
-    { ...KEBAYA, label: "Bride, Baju Kebaya", short: "Bride, Kebaya" },
+    { ...BAJU_MELAYU, label: "Groom, Baju Melayu", short: "Groom" },
+    { ...KEBAYA_SELENDANG, label: "Bride, Kebaya with Selendang", short: "Bride" },
   ],
 };
 
-export const silhouettesFor = (p: Product) => SILHOUETTES[p.category];
+/** The first look is the default */
+export const looksFor = (p: Product) => LOOKS[p.category];
 
 export function searchProducts(query: string, list: Product[] = products) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);

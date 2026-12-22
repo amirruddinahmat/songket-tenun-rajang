@@ -151,10 +151,6 @@
     }
   }
 
-  .worn-backdrop {
-    background: linear-gradient(#ddd5c7, #cfc5b5);
-  }
-
   /* Set by hooks/useEditorialReveal.ts */
   [data-reveal] {
     transition:

@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { useBag } from "@/context/BagContext";
-import { silhouettesFor, VIEWS, type Product } from "@/data/products";
+import { looksFor, type Product } from "@/data/products";
 import { useAttire } from "@/hooks/useAttire";
 import { formatRM } from "@/lib/format";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -11,34 +11,32 @@ import { AvailabilityBadge } from "./AvailabilityBadge";
 import { ProductGallery } from "./ProductGallery";
 import { QuantityStepper, ThreadSelector } from "./ProductOptions";
 
-/** Gallery, studio and purchase controls share the chosen thread and outfit, so every view recolours together. */
+/** Gallery, studio and purchase controls share the chosen thread and outfit, so they stay in step. */
 export function ProductDetail({ product, children }: { product: Product; children: ReactNode }) {
   const { addItem } = useBag();
   const [thread, setThread] = useState(product.threads[0]);
   const [quantity, setQuantity] = useState(1);
   const [active, setActive] = useState(0);
   const attire = useAttire(product);
-  // choosing an outfit beside the gallery brings the worn view forward
-  const showWorn = <T,>(set: (value: T) => void) => (value: T) => {
-    set(value);
-    setActive(VIEWS.length - 1);
-  };
   const outfit = attire.chosen
-    ? `${silhouettesFor(product).find((s) => s.id === attire.silhouette)?.label}, ${attire.tone} (${attire.hex})`
+    ? `${looksFor(product).find((l) => l.id === attire.look)?.label}, ${attire.tone} (${attire.hex})`
     : undefined;
   const add = () => addItem(product.id, thread.id, quantity);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
-      <section aria-label="Gallery" className="lg:sticky lg:top-28 lg:self-start">
+    <div className="grid gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16 xl:gap-20">
+      <section
+        aria-label="Gallery"
+        className="min-w-0 sm:max-lg:mx-auto sm:max-lg:w-[min(100%,calc((100dvh-22rem)*0.75))] lg:sticky lg:top-24 lg:w-[clamp(24rem,calc((100dvh-15rem)*0.75),min(52vw,42rem))] lg:self-start"
+      >
         <ProductGallery
           product={product}
           thread={thread}
           attire={attire}
           index={active}
           onIndexChange={setActive}
-          sizes="(min-width: 64rem) 58vw, 100vw"
-          className="aspect-4/5 lg:aspect-auto lg:h-[min(50rem,calc(100dvh-13rem))]"
+          sizes="(min-width: 64rem) 42rem, 100vw"
+          className="aspect-3/4"
         />
       </section>
 
@@ -51,11 +49,7 @@ export function ProductDetail({ product, children }: { product: Product; childre
 
         <div className="mt-8 space-y-7">
           <ThreadSelector threads={product.threads} value={thread} onChange={setThread} />
-          <AttireStudio
-            product={product}
-            thread={thread}
-            attire={{ ...attire, setHex: showWorn(attire.setHex), setSilhouette: showWorn(attire.setSilhouette) }}
-          />
+          <AttireStudio product={product} thread={thread} attire={attire} />
           <div>
             <p className="mb-3 text-sm font-medium">Quantity</p>
             <QuantityStepper value={quantity} onChange={setQuantity} />
