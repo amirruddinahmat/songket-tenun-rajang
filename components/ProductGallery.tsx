@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState, type PointerEvent } from "react";
 import type { Attire } from "@/hooks/useAttire";
 import { VIEWS, type Product, type ThreadOption } from "@/data/products";
-import { AttireFrameControls } from "./AttireStudio";
+import { LookToggle, PairingPalette } from "./AttireStudio";
 import { ProductImage } from "./ProductImage";
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
   thread?: ThreadOption;
   index: number;
   onIndexChange: (index: number) => void;
-  /** Adds the outfit controls to the worn view */
+  /** Adds the look toggle to the worn view and the pairing palette beneath the picture */
   attire?: Attire;
   /** Makes the picture a link (product cards) and draws the other views only once needed */
   href?: string;
@@ -70,21 +70,26 @@ export function ProductGallery({ product, thread, index, onIndexChange, attire, 
       style={{ transform: `translate3d(calc(${-index * 100}% + ${drag ?? 0}px), 0, 0)` }}
     >
       {VIEWS.map((view, i) => (
-        <div key={view.id} inert={i !== index} className="relative size-full shrink-0 overflow-clip">
+        <div
+          key={view.id}
+          inert={i !== index}
+          // neighbours fade as they slide, but stay visible under a finger mid-swipe
+          className={`relative size-full shrink-0 overflow-clip transition-opacity duration-500 ease-atelier ${
+            i === index || drag !== null ? "" : "opacity-0"
+          }`}
+        >
           {(ready || i === index) && (
             <>
-              <div className={`absolute inset-x-0 top-0 ${attire && view.id === "worn" ? "bottom-14" : "bottom-0"}`}>
-                <ProductImage
-                  product={product}
-                  view={view.id}
-                  thread={thread}
-                  attire={attire}
-                  tag
-                  sizes={sizes}
-                  className="transition-transform duration-800 ease-atelier group-hover/frame:scale-[1.03]"
-                />
-              </div>
-              {attire && view.id === "worn" && <AttireFrameControls product={product} attire={attire} />}
+              <ProductImage
+                product={product}
+                view={view.id}
+                thread={thread}
+                look={attire?.look}
+                tag
+                sizes={sizes}
+                className="transition-transform duration-800 ease-atelier group-hover/frame:scale-[1.03]"
+              />
+              {attire && view.id === "worn" && <LookToggle product={product} attire={attire} />}
             </>
           )}
         </div>
@@ -161,6 +166,7 @@ export function ProductGallery({ product, thread, index, onIndexChange, attire, 
           ))}
         </div>
       )}
+      {attire && <PairingPalette product={product} attire={attire} />}
       <p aria-live="polite" className="sr-only">
         {ready && `View ${index + 1} of ${VIEWS.length}: ${VIEWS[index].label}`}
       </p>

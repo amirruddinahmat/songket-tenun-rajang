@@ -26,7 +26,7 @@ export function QuickView({ product, open, onClose }: { product: Product; open: 
             attire={attire}
             index={view}
             onIndexChange={setView}
-            className="aspect-4/5"
+            className="aspect-3/4"
           />
         </div>
         <div className="flex flex-col p-6 pt-3 sm:p-8 sm:pt-5">

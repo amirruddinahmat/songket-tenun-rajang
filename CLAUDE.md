@@ -21,18 +21,17 @@ components/
   BrandLogo.tsx            crest + wordmark: variant full | header | monogram
   WovenTexture.tsx         SVG cloth: drape | macro, with an optional reverse face
   FoldedCloth.tsx          cloth with a corner turned back to its reverse (hero, macro view)
-  WornFigure.tsx           layered SVG figure: outfit in any hex, songket over it
-  ProductImage.tsx         one view of a product: photograph if it exists, otherwise illustration
+  ProductImage.tsx         one view of a product: cloth photo or illustration, or the styling images
   ProductGallery.tsx       three-view slider: arrows, touch swipe, hairline progress
-  AttireStudio.tsx         AttireStudio (beside purchase controls) and AttireFrameControls (inside view 3)
+  AttireStudio.tsx         AttireStudio (beside purchase controls), LookToggle (on view 3), PairingPalette (under the picture)
   ProductCard.tsx          card, ProductGrid (3 columns, shop), LookbookGrid (60/40 pairs, home)
-  PairingFeature.tsx       home spread with a live worn view
+  PairingFeature.tsx       home spread that opens on the worn view
   TwoFaces.tsx             luar / dalam toggle
   Reveal.tsx               fade-up wrapper around useEditorialReveal
   ProductDetail.tsx        gallery + studio + purchase controls + mobile sticky bar
   BagDrawer.tsx, CheckoutForm.tsx   bag > checkout > done, all mock
 hooks/useEditorialReveal.ts one-time fade-up on scroll
-hooks/useAttire.ts         silhouette and fabric tone state
+hooks/useAttire.ts         look and fabric tone state
 context/BagContext.tsx     bag state
 data/products.ts           catalogue, categories, search
 data/shipping.ts           free-shipping threshold, regions, fees
@@ -60,25 +59,33 @@ lib/format.ts, lib/whatsapp.ts, lib/nav.ts
 
 ## Product schema (`data/products.ts`)
 
-`id`, `slug`, `name`, `price` (whole MYR), `category`, `motif`, `weaveTechnique`, `dimensions` (null = unconfirmed), `leadTime` (null = no weaving wait), `availability` (`Ready Stock` | `Made to Order`), `description`, `reversible`, `threads` (first is default), `placeholder` `{ pattern, ground }`, `attire` (fabric swatches, first is the tonal default, `pick: true` shows "Atelier Pick"), `media` (`{ drape, macro, worn }` paths).
+`id`, `slug`, `name`, `price` (whole MYR), `category`, `motif`, `weaveTechnique`, `dimensions` (null = unconfirmed), `leadTime` (null = no weaving wait), `availability` (`Ready Stock` | `Made to Order`), `description`, `reversible`, `threads` (first is default), `placeholder` `{ pattern, ground }`, `attire` (fabric swatches, first is the tonal default, `pick: true` shows "Atelier Pick"), `media` (`{ drape, macro }` paths).
 
 - To add a motif: add its key to `WeavePattern` and a draft to `DRAFTS` in `lib/weave.ts`.
 - `id` is stored in customers' bags, so never reuse or rename one.
 
-Silhouettes come from the category, in `silhouettesFor()`: Sampin = Teluk Belanga; Kain Sarung and Selendang = Baju Kurung or Kebaya; Bridal = groom or bride. The groom's sampin is worn *ikat dalam* (under the baju), as is customary with Teluk Belanga.
-
 ## Product photographs
 
-Drop files into `public/images/products/`, named from the product slug, then restart `npm run dev` or rebuild:
+All in `public/images/products/`.
 
-```
-[slug]-drape.webp   view 1, full textile drape
-[slug]-macro.webp   view 2, macro weave
-[slug]-worn.webp    view 3, worn on a figure
-```
+**Worn on figure (view 3): styling images, shared by category.** Mapped in `LOOKS` in `data/products.ts`, read with `looksFor(product)`; the first is the default.
 
-- 4:5 portrait, at least 1600 px wide. Any file not there falls back to its illustration, with no broken image or 404: `next.config.ts` lists the folder at start-up and `lib/media.ts` reads that list.
-- Photographs do not recolour. In view 3 the photograph shows first, and choosing an outfit switches to the illustration.
+| Category | Image |
+| --- | --- |
+| Sampin | `model-baju-melayu.jpg.JPEG` |
+| Kain Sarung | `model-baju-kurung.jpg.JPEG`, toggle to `model-kebaya-selendang.jpg.JPEG` |
+| Selendang | `model-kebaya-selendang.jpg.JPEG` |
+| Bridal & Bespoke | groom `model-baju-melayu.jpg.JPEG`, bride `model-kebaya-selendang.jpg.JPEG` |
+
+- File names are case-sensitive and really do end in `.jpg.JPEG`.
+- The songket in them is not the piece on sale, so keep the "Styling image, weave differs" tag and the note in the studio.
+- Their embedded C2PA credentials mark them as AI-generated (`trainedAlgorithmicMedia`). Do not describe them on the site as photographs of real customers, models or pieces.
+- Never tint or recolour them. Fabric swatches are a reference; the studio previews a tone beside the piece's own weave instead.
+- The baju Melayu pictured has a standing collar (Cekak Musang), with the sampin tied over the shirt.
+
+**Full drape and macro weave (views 1 and 2): one per piece.** Add `[slug]-drape.webp` and `[slug]-macro.webp`, then restart `npm run dev` or rebuild. Until a file exists its woven illustration shows, with no 404: `next.config.ts` lists the folder at start-up and `lib/media.ts` reads that list.
+
+Every gallery frame is 3:4, matching the photographs, so nothing is cropped. Supply 3:4 portraits at least 1600 px wide.
 
 ## Motion
 
@@ -86,7 +93,7 @@ Drop files into `public/images/products/`, named from the product slug, then res
 | --- | --- | --- |
 | `--ease-atelier` / `ease-atelier` | `cubic-bezier(0.22, 1, 0.36, 1)` | every transition |
 | `--duration-sheet` | `450ms` | drawers, search, menu, modal and their blurred backdrop. `EXIT_MS` in `Sheet.tsx` must stay longer |
-| `duration-500` | 500ms | colour and opacity |
+| `duration-500` | 500ms | colour and opacity, including the cross-fade between views and looks |
 | `duration-700` | 700ms | gallery slide |
 | `duration-800` | 800ms | `scale-[1.03]` image zoom on hover |
 | 900ms | in `globals.css` | reveal: opacity and 14px rise, once |
@@ -109,7 +116,7 @@ Sections use `py-20 lg:py-28`, splits are 60/40 (`lg:grid-cols-[3fr_2fr]`), divi
 - Testimonials in `data/content.ts` are sample copy.
 - Courier fees below RM 1,500 in `data/shipping.ts` are invented.
 - Dimensions are unconfirmed for the selendang, Jong Sarat and bridal set.
-- Product photographs (see above).
+- Drape and macro photographs of each piece. The styling images are AI-generated and 864 px wide: replace with real photography of the pieces when available.
 - Thread options, ground colours, attire swatches and product descriptions need the workshop's approval.
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` is unset, so WhatsApp asks the visitor to choose a contact.
 - Checkout and newsletter submit nowhere; both say so on screen.

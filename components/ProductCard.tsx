@@ -19,7 +19,7 @@ export function ProductCard({ product, sizes }: { product: Product; sizes?: stri
   return (
     <article className="flex h-full flex-col">
       <div className="relative">
-        <ProductGallery product={product} index={view} onIndexChange={setView} href={href} sizes={sizes} className="aspect-4/5" />
+        <ProductGallery product={product} index={view} onIndexChange={setView} href={href} sizes={sizes} className="aspect-3/4" />
         <div className="pointer-events-none absolute top-3 left-3">
           <AvailabilityBadge availability={product.availability} />
         </div>

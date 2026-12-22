@@ -6,6 +6,8 @@ const photos = readdirSync("public/images/products").filter((f) => f.endsWith(".
 
 const nextConfig: NextConfig = {
   env: { PRODUCT_PHOTOS: photos.join(",") },
+  // 90 is for the look photographs, where fine thread shows compression
+  images: { qualities: [75, 90] },
   turbopack: {
     rules: {
       "*.css": {
