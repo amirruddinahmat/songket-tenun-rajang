@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-silk: #faf8f3;
+  --color-linen: #f1ede4;
+  --color-ink: #1a1816;
+  --color-taupe: #5c564e;
+  --color-forest: #1f2d2a;
+  --color-gold: #b08d57;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* Animated once on load by the hero cloth, see components/FoldedCloth.tsx */
+@property --fold {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    background: var(--color-silk);
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 84rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.75rem;
+    border: 1px solid var(--color-forest);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    transition:
+      background-color 200ms,
+      color 200ms;
+  }
+  .btn-primary {
+    background: var(--color-forest);
+    color: var(--color-silk);
+  }
+  .btn-primary:hover {
+    background: var(--color-ink);
+  }
+  .btn-outline:hover {
+    background: var(--color-forest);
+    color: var(--color-silk);
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid color-mix(in srgb, var(--color-taupe) 55%, transparent);
+    background: var(--color-silk);
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
+
+  /* Native <dialog> sheets */
+  .sheet {
+    position: fixed;
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    background: var(--color-silk);
+    color: var(--color-ink);
+    transition:
+      transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 320ms;
+  }
+  .sheet::backdrop {
+    background: rgb(26 24 22 / 0.45);
+  }
+  .sheet-right {
+    inset: 0 0 0 auto;
+    width: min(100%, 28rem);
+    height: 100dvh;
+  }
+  .sheet-left {
+    inset: 0 auto 0 0;
+    width: min(88%, 22rem);
+    height: 100dvh;
+  }
+  .sheet-top {
+    inset: 0 0 auto 0;
+    width: 100%;
+    max-height: 100dvh;
+  }
+  .sheet-center {
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 2rem), 56rem);
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+  }
+  @starting-style {
+    .sheet-right[open] {
+      transform: translateX(100%);
+    }
+    .sheet-left[open] {
+      transform: translateX(-100%);
+    }
+    .sheet-top[open] {
+      transform: translateY(-2rem);
+      opacity: 0;
+    }
+    .sheet-center[open] {
+      transform: translateY(1rem);
+      opacity: 0;
+    }
+  }
+
+  /* Hero cloth, with its lower corner turned to show the reverse face */
+  .fold {
+    --fold: 52cqw;
+    animation: turn-back 1400ms 250ms cubic-bezier(0.3, 0.6, 0.2, 1) backwards;
+  }
+  .fold-front {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - var(--fold)),
+      calc(100% - var(--fold)) 100%,
+      0 100%
+    );
+  }
+  .fold-flap {
+    filter: drop-shadow(-5px -6px 10px rgb(26 24 22 / 0.4));
+  }
+  .fold-reverse {
+    clip-path: polygon(
+      100% calc(100% - var(--fold)),
+      calc(100% - var(--fold)) 100%,
+      calc(100% - var(--fold)) calc(100% - var(--fold))
+    );
+  }
+  @keyframes turn-back {
+    from {
+      --fold: 0px;
+    }
+  }
+}
+
+/* Clears the fixed purchase bar on mobile product pages */
+@media (width < 64rem) {
+  body:has([data-purchase-bar]) {
+    padding-bottom: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
