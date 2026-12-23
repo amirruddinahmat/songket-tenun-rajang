@@ -50,7 +50,6 @@ export function ProductImage({
               alt={`Styling image: ${l.alt}`}
               fill
               sizes={sizes}
-              quality={90}
               draggable={false}
               className={`object-cover object-top ${className}`}
             />

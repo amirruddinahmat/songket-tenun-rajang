@@ -6,13 +6,22 @@ E-commerce storefront for a Melanau-Sarawak handloom house. Next.js 16 App Route
 
 Run `npm run lint` and `npm run build` before finishing any change.
 
+## Hosting
+
+Static export (`output: "export"`) on GitHub Pages: https://amirruddinahmat.github.io/songket-tenun-rajang/. Every push to `main` goes live through `.github/workflows/pages.yml`.
+
+- There is no server: no route handlers that read the request, server actions, `searchParams` props, redirects, headers or image resizing. Images are served as uploaded, so compress them first.
+- The site lives under `basePath`, set once in `next.config.ts`. `next/link` and the router add it themselves. Any path to a file in `public/` must go through `asset()` in `lib/asset.ts`, or it will 404 on the live site.
+- Local dev is at http://localhost:3000/songket-tenun-rajang. `next start` does not work with a static export.
+- `vercel.json` only stops Vercel from building this repository.
+
 ## Structure
 
 ```
 app/
   layout.tsx               fonts, BagProvider, Header, Footer, BagDrawer
   page.tsx                 home: hero, collection, #warisan craft story, testimonials
-  shop/page.tsx            catalogue; filters are URL params: category, availability, sort, q
+  shop/page.tsx            static shell; its HTML holds the unfiltered catalogue
   products/[slug]/page.tsx product page (static, from generateStaticParams)
   care/page.tsx            Songket Care Guide
   globals.css              colour and font tokens, .shell .btn .link .field, dialog sheets, hero fold
@@ -25,6 +34,7 @@ components/
   ProductGallery.tsx       three-view slider: arrows, touch swipe, hairline progress
   AttireStudio.tsx         AttireStudio (beside purchase controls), LookToggle (on view 3), PairingPalette (under the picture)
   ProductCard.tsx          card, ProductGrid (3 columns, shop), LookbookGrid (60/40 pairs, home)
+  ShopCatalogue.tsx        /shop: filters, sort and search, applied in the browser from the URL params category, availability, sort, q
   PairingFeature.tsx       home spread that opens on the worn view
   TwoFaces.tsx             luar / dalam toggle
   Reveal.tsx               fade-up wrapper around useEditorialReveal
@@ -38,6 +48,7 @@ data/shipping.ts           free-shipping threshold, regions, fees
 data/content.ts            care guide, testimonials
 lib/weave.ts               counted-thread motif drafts (1 unit = 1 thread)
 lib/media.ts               photoFor(product, view)
+lib/asset.ts               asset(path): adds the basePath to files in public/
 lib/format.ts, lib/whatsapp.ts, lib/nav.ts
 ```
 
@@ -124,5 +135,5 @@ Sections use `py-20 lg:py-28`, splits are 60/40 (`lg:grid-cols-[3fr_2fr]`), divi
 - Dimensions are unconfirmed for the selendang, Jong Sarat and bridal set.
 - Drape and macro photographs of each piece. The styling images are AI-generated and 864 px wide: replace with real photography of the pieces when available.
 - Thread options, ground colours, attire swatches and product descriptions need the workshop's approval.
-- `NEXT_PUBLIC_WHATSAPP_NUMBER` is unset, so WhatsApp asks the visitor to choose a contact.
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` is unset (it is a repository variable on GitHub), so WhatsApp asks the visitor to choose a contact.
 - Checkout and newsletter submit nowhere; both say so on screen.

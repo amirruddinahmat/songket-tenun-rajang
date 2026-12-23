@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 export const CATEGORIES = [
   { slug: "sampin", name: "Sampin" },
   { slug: "kain-sarung", name: "Kain Sarung" },
@@ -39,7 +41,7 @@ export interface Look {
   label: string;
   /** For the toggle on the picture */
   short: string;
-  /** Path under /public */
+  /** Built with asset() */
   src: string;
   alt: string;
 }
@@ -223,21 +225,21 @@ const BAJU_MELAYU: Look = {
   id: "baju-melayu",
   label: "Baju Melayu Cekak Musang",
   short: "Baju Melayu",
-  src: "/images/products/model-baju-melayu.jpg.JPEG",
+  src: asset("/images/products/model-baju-melayu.jpg.JPEG"),
   alt: "Ivory baju Melayu with a navy and gold songket sampin tied at the waist",
 };
 const BAJU_KURUNG: Look = {
   id: "baju-kurung",
   label: "Baju Kurung",
   short: "Kurung",
-  src: "/images/products/model-baju-kurung.jpg.JPEG",
+  src: asset("/images/products/model-baju-kurung.jpg.JPEG"),
   alt: "Champagne baju kurung over an ivory and gold songket kain sarung",
 };
 const KEBAYA_SELENDANG: Look = {
   id: "kebaya-selendang",
   label: "Baju Kebaya with Selendang",
   short: "Kebaya",
-  src: "/images/products/model-kebaya-selendang.jpg.JPEG",
+  src: asset("/images/products/model-kebaya-selendang.jpg.JPEG"),
   alt: "Lace-edged baju kebaya with a songket kain sarung and a songket selendang over one shoulder",
 };
 
