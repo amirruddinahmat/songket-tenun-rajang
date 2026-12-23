@@ -7,7 +7,7 @@ export function Accordion({ title, open, children }: { title: string; open?: boo
         {title}
         <svg
           viewBox="0 0 24 24"
-          className="size-4 shrink-0 transition-transform group-open:rotate-45"
+          className="size-4 shrink-0 transition-transform duration-200 ease-atelier group-open:rotate-45"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"

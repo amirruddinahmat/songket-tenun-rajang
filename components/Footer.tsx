@@ -3,7 +3,7 @@ import { CATEGORY_LINKS } from "@/lib/nav";
 import { BrandLogo } from "./BrandLogo";
 import { Newsletter } from "./Newsletter";
 
-const linkClass = "inline-block py-1.5 text-silk/75 transition-colors duration-500 ease-atelier hover:text-silk";
+const linkClass = "inline-block py-1.5 text-silk/75 transition-colors duration-200 ease-atelier hover:text-silk";
 
 export function Footer() {
   return (

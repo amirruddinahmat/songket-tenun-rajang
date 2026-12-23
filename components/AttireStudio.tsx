@@ -17,16 +17,20 @@ function CustomTone({ attire }: { attire: Attire }) {
   const active = attire.tone === "Custom";
   return (
     <span
-      className={`relative grid size-11 shrink-0 place-items-center border ${active ? "border-forest" : "border-transparent"} ${focusRing}`}
+      className={`relative grid size-11 shrink-0 place-items-center ${focusRing}`}
     >
       <span
         aria-hidden="true"
-        className="grid size-8 place-items-center rounded-full"
-        style={{
-          background: "conic-gradient(#8f4a45, #a98a52, #7d8b5a, #4f7d73, #4a6289, #75577f, #8f4a45)",
-        }}
+        className={`grid size-9 place-items-center border outline-offset-3 outline-forest ${
+          active ? "border-ink/15 outline" : "border-dashed border-taupe/60 text-taupe"
+        }`}
+        style={active ? { background: attire.hex } : undefined}
       >
-        <span className="size-4 rounded-full border border-silk" style={{ background: active ? attire.hex : "#FAF8F3" }} />
+        {!active && (
+          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.4">
+            <path d="M12 6v12M6 12h12" />
+          </svg>
+        )}
       </span>
       <input
         type="color"
@@ -61,7 +65,7 @@ export function LookToggle({ product, attire }: Props) {
             onChange={() => attire.setLook(l.id)}
           />
           <span
-            className={`border-b pb-0.5 transition-colors duration-500 ease-atelier ${attire.look === l.id ? "border-gold" : "border-transparent"}`}
+            className={`border-b pb-0.5 transition-colors duration-200 ease-atelier ${attire.look === l.id ? "border-gold" : "border-transparent"}`}
           >
             {l.short}
           </span>
@@ -151,12 +155,12 @@ export function AttireStudio({ product, attire, thread }: Props & { thread: Thre
             </span>
           </label>
         ))}
-        <div className="flex min-h-14 items-center gap-2 text-sm leading-tight">
+        <div className="flex min-h-14 items-center gap-1 text-sm leading-tight">
           <span className="-ml-1">
             <CustomTone attire={attire} />
           </span>
           <span aria-hidden="true">
-            Choose Custom Fabric Tone
+            Your own tone
             {attire.tone === "Custom" && <span className="mt-0.5 block text-xs text-taupe tabular-nums">{attire.hex}</span>}
           </span>
         </div>

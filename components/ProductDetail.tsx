@@ -41,7 +41,7 @@ export function ProductDetail({ product, children }: { product: Product; childre
       </section>
 
       <div>
-        <AvailabilityBadge availability={product.availability} />
+        <AvailabilityBadge availability={product.availability} plain />
         <h1 className="mt-4 text-4xl leading-[1.08]">{product.name}</h1>
         <p className="mt-3 text-taupe">{product.motif}</p>
         <p className="mt-5 text-xl tabular-nums">{formatRM(product.price)}</p>

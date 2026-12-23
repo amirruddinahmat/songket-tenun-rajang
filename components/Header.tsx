@@ -27,15 +27,18 @@ export function Header() {
   const { count, openBag, isOpen } = useBag();
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
-  const button = "relative grid size-11 shrink-0 place-items-center";
+  const button = "press relative grid size-11 shrink-0 place-items-center";
 
   return (
     <>
-      <p className="on-dark bg-forest px-4 py-2.5 text-center text-xs leading-relaxed text-silk">
-        Complimentary insured courier across Semenanjung, Sabah &amp; Sarawak on orders above RM&nbsp;1,500
+      <p className="on-dark bg-forest px-4 py-2.5 text-center text-xs leading-relaxed tracking-[0.02em] text-silk">
+        <span className="sm:hidden">Complimentary insured courier above RM&nbsp;1,500</span>
+        <span className="max-sm:hidden">
+          Complimentary insured courier across Semenanjung, Sabah &amp; Sarawak on orders above RM&nbsp;1,500
+        </span>
       </p>
       <header
-        className={`sticky top-0 z-30 border-b transition-colors duration-500 ease-atelier ${
+        className={`sticky top-0 z-30 border-b transition-colors duration-300 ease-atelier ${
           scrolled ? "border-gold/30 bg-silk/95 backdrop-blur-sm" : "border-transparent bg-transparent"
         }`}
       >
@@ -99,8 +102,9 @@ export function Header() {
               </svg>
               {count > 0 && (
                 <span
+                  key={count}
                   aria-hidden="true"
-                  className="absolute top-1 right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-forest px-1 text-[0.6875rem] leading-none text-silk tabular-nums"
+                  className="pop absolute top-1 right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-forest px-1 text-[0.6875rem] leading-none text-silk tabular-nums"
                 >
                   {count}
                 </span>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BrandLogo } from "@/components/BrandLogo";
 import { FoldedCloth } from "@/components/FoldedCloth";
 import { LookbookGrid } from "@/components/ProductCard";
 import { PairingFeature } from "@/components/PairingFeature";
@@ -36,24 +35,23 @@ export default function HomePage() {
   return (
     <>
       <section className="grid lg:min-h-[min(54rem,calc(100dvh-7.5rem))] lg:grid-cols-[11fr_9fr]">
-        <div className="flex flex-col justify-between gap-16 px-[clamp(1.25rem,4vw,3rem)] py-16 lg:py-20 lg:pl-[max(clamp(1.25rem,4vw,3rem),calc(100%/1.1-39rem))]">
-          <p className="rise text-sm text-taupe">Kampung Kuala Rajang, Belawai, Mukah</p>
+        <div className="flex flex-col justify-between gap-12 px-[clamp(1.25rem,4vw,3rem)] pt-10 pb-14 lg:gap-16 lg:py-20 lg:pl-[max(clamp(1.25rem,4vw,3rem),calc(100%/1.1-39rem))]">
+          <p className="rise eyebrow text-taupe">Est. 1991 &middot; Belawai, Mukah</p>
           <div className="rise max-w-xl [animation-delay:120ms]">
             <h1 className="text-[clamp(2.75rem,5vw,4.5rem)] leading-[1.04] tracking-[-0.015em]">Woven to be worn on both sides</h1>
-            <p className="mt-7 max-w-md leading-relaxed text-taupe">
+            <p className="mt-6 max-w-md leading-relaxed text-taupe lg:mt-7">
               Since 1991, the weavers of Kampung Kuala Rajang have made Sarawak songket by hand, using reversible{" "}
               <i lang="ms">Teknik Tapuk</i> to finish the cloth as finely inside as out.
             </p>
-            <p className="mt-9 flex flex-wrap gap-x-10 gap-y-4 text-sm">
-              <Link href="/shop" className="link-line">
-                Explore the Collection
+            <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm lg:mt-10 lg:gap-x-8">
+              <Link href="/shop" className="btn btn-primary px-6 lg:px-7">
+                Shop the collection
               </Link>
               <Link href="#warisan" className="link-line">
                 Read about the craft
               </Link>
             </p>
           </div>
-          <BrandLogo variant="full" className="rise self-start [animation-delay:240ms] max-lg:hidden" />
         </div>
         <div
           role="img"

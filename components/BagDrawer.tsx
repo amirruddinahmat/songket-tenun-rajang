@@ -88,8 +88,8 @@ function ShippingProgress({ subtotal }: { subtotal: number }) {
         className="mt-3 h-0.5 bg-gold/30"
       >
         <div
-          className="h-full bg-forest transition-[width] duration-500"
-          style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100)}%` }}
+          className="h-full origin-left bg-forest transition-transform duration-500 ease-atelier"
+          style={{ transform: `scaleX(${Math.min(1, subtotal / FREE_SHIPPING_THRESHOLD)})` }}
         />
       </div>
     </div>

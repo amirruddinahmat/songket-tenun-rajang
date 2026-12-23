@@ -21,7 +21,7 @@ export function ThreadSelector({
         {threads.map((t) => (
           <label
             key={t.id}
-            className="flex min-h-11 cursor-pointer items-center gap-2.5 border border-taupe/30 px-3.5 text-sm hover:border-forest has-checked:border-forest has-checked:bg-linen has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-forest"
+            className="press flex min-h-11 cursor-pointer items-center gap-2.5 border border-taupe/30 px-3.5 text-sm transition-[border-color,background-color,scale] duration-200 hover:border-forest has-checked:border-forest has-checked:bg-linen has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-forest"
           >
             <input
               type="radio"
@@ -48,7 +48,7 @@ export function QuantityStepper({
   onChange: (quantity: number) => void;
   label?: string;
 }) {
-  const button = "grid size-11 place-items-center text-lg hover:bg-linen disabled:text-taupe/40 disabled:hover:bg-transparent";
+  const button = "press grid size-11 place-items-center text-lg transition-[background-color,scale] duration-200 hover:bg-linen disabled:text-taupe/40 disabled:hover:bg-transparent";
   return (
     <div role="group" aria-label={label} className="inline-flex items-center border border-taupe/30">
       <button type="button" className={button} aria-label="Decrease quantity" disabled={value <= 1} onClick={() => onChange(value - 1)}>

@@ -55,6 +55,10 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   if (sort === "price-asc") results.sort((a, b) => a.price - b.price);
   if (sort === "price-desc") results.sort((a, b) => b.price - a.price);
 
+  /** One line of filters; on a phone it scrolls sideways, edge to edge, instead of wrapping */
+  const scrollRow =
+    "-mx-[clamp(1.25rem,4vw,3rem)] overflow-x-auto px-[clamp(1.25rem,4vw,3rem)] [scrollbar-width:none] lg:mx-0 lg:px-0";
+
   const filterLink = (label: string, active: boolean, to: string) => (
     <li key={label}>
       <Link
@@ -62,7 +66,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
         replace
         scroll={false}
         aria-current={active ? "true" : undefined}
-        className="flex min-h-11 items-center border-b-2 border-transparent text-sm whitespace-nowrap text-taupe hover:text-ink aria-current:border-gold aria-current:text-ink"
+        className="flex min-h-11 items-center border-b-2 border-transparent text-sm whitespace-nowrap text-taupe transition-colors duration-200 ease-atelier hover:text-ink aria-current:border-gold aria-current:text-ink"
       >
         {label}
       </Link>
@@ -82,26 +86,26 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
       )}
 
       <div className="mt-8 border-y border-gold/30 lg:mt-12">
-        <nav aria-label="Filter by category">
-          <ul className="flex flex-wrap gap-x-7">
+        <nav aria-label="Filter by category" className={scrollRow}>
+          <ul className="flex gap-x-7">
             {filterLink("All", !category, href({ category: undefined }))}
             {CATEGORIES.map((c) => filterLink(c.name, c === category, href({ category: c.slug })))}
           </ul>
         </nav>
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-gold/30 py-2">
-          <nav aria-label="Filter by availability">
-            <ul className="flex flex-wrap gap-x-7">
-              {filterLink("Any availability", !availability, href({ availability: undefined }))}
-              {AVAILABILITY.map((a) => filterLink(a.name, a === availability, href({ availability: a.slug })))}
-            </ul>
-          </nav>
-          <SortSelect value={sort} options={SORTS.map((s) => ({ ...s, href: href({ sort: s.value }) }))} />
-        </div>
+        <nav aria-label="Filter by availability" className={`border-t border-gold/30 ${scrollRow}`}>
+          <ul className="flex gap-x-7">
+            {filterLink("Any availability", !availability, href({ availability: undefined }))}
+            {AVAILABILITY.map((a) => filterLink(a.name, a === availability, href({ availability: a.slug })))}
+          </ul>
+        </nav>
       </div>
 
-      <p role="status" className="mt-6 mb-8 text-sm text-taupe tabular-nums">
-        {results.length} {results.length === 1 ? "piece" : "pieces"}
-      </p>
+      <div className="mt-4 mb-8 flex items-center justify-between gap-6">
+        <p role="status" className="text-sm text-taupe tabular-nums">
+          {results.length} {results.length === 1 ? "piece" : "pieces"}
+        </p>
+        <SortSelect value={sort} options={SORTS.map((s) => ({ ...s, href: href({ sort: s.value }) }))} />
+      </div>
 
       {results.length > 0 ? (
         <>

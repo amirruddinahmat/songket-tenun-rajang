@@ -12,10 +12,13 @@
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
 
-/* Motion: one calm curve everywhere. Pair `ease-atelier` with duration-500 to duration-900. */
+/* Motion: one calm curve everywhere. Controls answer in --duration-ui; cloth and images move slowly (duration-500 to 900). */
 @theme static {
   --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-ui: 200ms;
+  --duration-press: 160ms;
   --duration-sheet: 450ms;
+  --duration-sheet-exit: 300ms;
 }
 
 /* Animated once on load by the hero cloth, see components/FoldedCloth.tsx */
@@ -63,6 +66,20 @@
   summary::-webkit-details-marker {
     display: none;
   }
+  /* Accordions open smoothly where the browser can animate to auto height */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 300ms var(--ease-atelier),
+      content-visibility 300ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
 }
 
 @layer components {
@@ -81,31 +98,45 @@
     border: 1px solid var(--color-forest);
     font-size: 0.875rem;
     font-weight: 500;
+    letter-spacing: 0.01em;
     text-align: center;
     transition:
-      background-color 500ms var(--ease-atelier),
-      color 500ms var(--ease-atelier);
+      background-color var(--duration-ui) var(--ease-atelier),
+      color var(--duration-ui) var(--ease-atelier),
+      scale var(--duration-press) var(--ease-atelier);
   }
   .btn-primary {
     background: var(--color-forest);
     color: var(--color-silk);
   }
-  .btn-primary:hover {
-    background: var(--color-ink);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      background: var(--color-ink);
+    }
+    .btn-outline:hover {
+      background: var(--color-forest);
+      color: var(--color-silk);
+    }
   }
-  .btn-outline:hover {
-    background: var(--color-forest);
-    color: var(--color-silk);
+  /* Press feedback for anything tappable: buttons, icon buttons, swatches */
+  .btn:active,
+  .press:active {
+    scale: 0.98;
+  }
+  .press {
+    transition: scale var(--duration-press) var(--ease-atelier);
   }
   .link {
     text-decoration: underline;
     text-decoration-color: var(--color-gold);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.35em;
-    transition: text-decoration-color 500ms var(--ease-atelier);
+    transition: text-decoration-color var(--duration-ui) var(--ease-atelier);
   }
-  .link:hover {
-    text-decoration-color: currentColor;
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
   }
   /* Text calls to action: the hairline withdraws to the right and is drawn again from the left */
   .link-line,
@@ -121,16 +152,18 @@
     background-position: 100% 100%;
     background-size: 0 1px;
     padding-bottom: 0.15em;
-    transition: background-size 600ms var(--ease-atelier);
+    transition: background-size 450ms var(--ease-atelier);
   }
-  a:hover > .link-line,
-  .link-line:hover {
-    animation: redraw 900ms var(--ease-atelier);
-  }
-  a:hover > .link-quiet,
-  .link-quiet:hover {
-    background-position: 0 100%;
-    background-size: 100% 1px;
+  @media (hover: hover) and (pointer: fine) {
+    a:hover > .link-line,
+    .link-line:hover {
+      animation: redraw 800ms var(--ease-atelier);
+    }
+    a:hover > .link-quiet,
+    .link-quiet:hover {
+      background-position: 0 100%;
+      background-size: 100% 1px;
+    }
   }
   @keyframes redraw {
     0% {
@@ -208,6 +241,11 @@
   .sheet[open]::backdrop {
     opacity: 1;
   }
+  /* Closing is quicker than opening */
+  .sheet:not([open]),
+  .sheet:not([open])::backdrop {
+    transition-duration: var(--duration-sheet-exit);
+  }
   .sheet-right {
     inset: 0 0 0 auto;
     width: min(100%, 28rem);
@@ -261,6 +299,24 @@
       transform: translateY(14px);
       opacity: 0;
     }
+  }
+
+  /* Bag count: a small pop when it changes, remounted by key */
+  .pop {
+    animation: pop 320ms cubic-bezier(0.34, 1.36, 0.64, 1) backwards;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+  }
+  /* Small tracked capitals for eyebrows and status labels */
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 
   /* A cloth with its corner turned back: components/FoldedCloth.tsx sets --fold */

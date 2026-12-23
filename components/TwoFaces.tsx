@@ -39,7 +39,7 @@ export function TwoFaces() {
               onClick={() => setFace(f)}
               className="group/face min-h-11 text-taupe aria-pressed:text-ink"
             >
-              <span className="border-b border-transparent pb-1 transition-colors duration-500 ease-atelier group-aria-pressed/face:border-gold">
+              <span className="border-b border-transparent pb-1 transition-colors duration-200 ease-atelier group-aria-pressed/face:border-gold">
                 {f.label}
               </span>
             </button>

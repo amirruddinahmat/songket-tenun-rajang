@@ -66,7 +66,7 @@ export function ProductGallery({ product, thread, index, onIndexChange, attire, 
 
   const track = (
     <div
-      className={`flex size-full ${drag === null ? "transition-transform duration-700 ease-atelier" : ""}`}
+      className={`flex size-full ${drag === null ? "transition-transform duration-500 ease-atelier" : ""}`}
       style={{ transform: `translate3d(calc(${-index * 100}% + ${drag ?? 0}px), 0, 0)` }}
     >
       {VIEWS.map((view, i) => (
@@ -105,13 +105,22 @@ export function ProductGallery({ product, thread, index, onIndexChange, attire, 
         setReady(true);
         onIndexChange(wrap(index + step));
       }}
-      className={`absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center bg-silk/85 transition-opacity duration-500 ease-atelier hover:bg-silk ${
-        step < 0 ? "left-0" : "right-0"
-      } ${href ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/frame:opacity-100 [@media(hover:hover)]:group-hover/frame:opacity-100" : ""}`}
+      className={`group/arrow absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center transition-opacity duration-200 ease-atelier ${
+        step < 0 ? "left-1.5" : "right-1.5"
+      } ${
+        href
+          ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/frame:opacity-100 [@media(hover:hover)]:group-hover/frame:opacity-100"
+          : "[@media(hover:none)]:hidden"
+      }`}
     >
-      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+      <span
+        aria-hidden="true"
+        className="grid size-9 place-items-center bg-silk/90 text-ink transition-[background-color,scale] duration-200 ease-atelier group-hover/arrow:bg-silk group-active/arrow:scale-95"
+      >
+      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
         <path d={step < 0 ? "m14.5 5-7 7 7 7" : "m9.5 5 7 7-7 7"} />
       </svg>
+      </span>
     </button>
   );
 
@@ -147,7 +156,7 @@ export function ProductGallery({ product, thread, index, onIndexChange, attire, 
           {VIEWS.map((v, i) => (
             <span
               key={v.id}
-              className={`h-px flex-1 transition-colors duration-500 ease-atelier ${i === index ? "bg-forest" : "bg-gold/35"}`}
+              className={`h-px flex-1 transition-colors duration-300 ease-atelier ${i === index ? "bg-forest" : "bg-gold/35"}`}
             />
           ))}
         </div>
@@ -159,7 +168,7 @@ export function ProductGallery({ product, thread, index, onIndexChange, attire, 
               type="button"
               aria-pressed={i === index}
               onClick={() => onIndexChange(i)}
-              className="min-h-11 flex-1 border-t border-gold/35 pt-2 text-left text-xs text-taupe transition-colors duration-500 ease-atelier hover:text-ink aria-pressed:border-forest aria-pressed:text-ink"
+              className="min-h-11 flex-1 border-t border-gold/35 pt-2 text-left text-xs text-taupe transition-colors duration-200 ease-atelier hover:text-ink aria-pressed:border-forest aria-pressed:text-ink"
             >
               {v.label}
             </button>

@@ -89,16 +89,22 @@ Every gallery frame is 3:4, matching the photographs, so nothing is cropped. Sup
 
 ## Motion
 
+Controls answer quickly; cloth and images move slowly.
+
 | Token | Value | Use |
 | --- | --- | --- |
 | `--ease-atelier` / `ease-atelier` | `cubic-bezier(0.22, 1, 0.36, 1)` | every transition |
-| `--duration-sheet` | `450ms` | drawers, search, menu, modal and their blurred backdrop. `EXIT_MS` in `Sheet.tsx` must stay longer |
-| `duration-500` | 500ms | colour and opacity, including the cross-fade between views and looks |
-| `duration-700` | 700ms | gallery slide |
+| `--duration-ui` / `duration-200` | 200ms | hover and selected states of buttons, links, tabs, swatches, arrows |
+| `--duration-press` | 160ms | `scale: 0.98` on press: `.btn` and `.press` (icon buttons, steppers, thread chips) |
+| `--duration-sheet` | 450ms | drawers, search, menu, modal and their blurred backdrop opening. `EXIT_MS` in `Sheet.tsx` must stay longer |
+| `--duration-sheet-exit` | 300ms | the same sheets closing: exits are quicker than entrances |
+| `duration-500` | 500ms | gallery slide, cross-fade between views and looks, fabric tone preview |
 | `duration-800` | 800ms | `scale-[1.03]` image zoom on hover |
 | 900ms | in `globals.css` | reveal: opacity and 14px rise, once |
 
-Text calls to action use `.link-line` (line redraws on hover), navigation and titles use `.link-quiet` (line appears on hover), small inline controls use `.link`. No springs or bounces. `prefers-reduced-motion` turns everything off.
+Text calls to action use `.link-line` (line redraws on hover), navigation and titles use `.link-quiet` (line appears on hover), small inline controls use `.link`. Hover effects in `globals.css` sit inside `@media (hover: hover) and (pointer: fine)` (Tailwind's `hover:` already does this). Accordions open with `::details-content` where supported. The bag count pops (`.pop`, remounted by `key`). No springs. `prefers-reduced-motion` turns everything off.
+
+Status labels and eyebrows use `.eyebrow` (11px tracked capitals). The availability badge has a square silk plate over pictures and none (`plain`) on the page.
 
 ## Layout
 
