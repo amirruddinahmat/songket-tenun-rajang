@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { FoldedCloth } from "@/components/FoldedCloth";
+import { HeroDrift } from "@/components/HeroDrift";
 import { LookbookGrid } from "@/components/ProductCard";
 import { PairingFeature } from "@/components/PairingFeature";
 import { Reveal } from "@/components/Reveal";
 import { TwoFaces } from "@/components/TwoFaces";
+import SplitText from "@/components/react-bits/SplitText";
 import { STORIES } from "@/data/content";
 import { getProductById } from "@/data/products";
 
@@ -37,13 +39,27 @@ export default function HomePage() {
       <section className="grid lg:min-h-[min(54rem,calc(100dvh-7.5rem))] lg:grid-cols-[11fr_9fr]">
         <div className="flex flex-col justify-between gap-12 px-[clamp(1.25rem,4vw,3rem)] pt-10 pb-14 lg:gap-16 lg:py-20 lg:pl-[max(clamp(1.25rem,4vw,3rem),calc(100%/1.1-39rem))]">
           <p className="rise eyebrow text-taupe">Est. 1991 &middot; Belawai, Mukah</p>
-          <div className="rise max-w-xl [animation-delay:120ms]">
-            <h1 className="text-[clamp(2.75rem,5vw,4.5rem)] leading-[1.04] tracking-[-0.015em]">Woven to be worn on both sides</h1>
-            <p className="mt-6 max-w-md leading-relaxed text-taupe lg:mt-7">
+          <div className="max-w-xl">
+            {/* SplitText hides its text until it is ready to animate */}
+            <noscript>
+              <style>{".split-parent { visibility: visible !important }"}</style>
+            </noscript>
+            <SplitText
+              tag="h1"
+              text="Woven to be worn on both sides"
+              splitType="words"
+              effect="blur"
+              trigger="load"
+              delay={70}
+              duration={0.9}
+              textAlign="left"
+              className="text-[clamp(2.75rem,5vw,4.5rem)] leading-[1.04] tracking-[-0.015em]"
+            />
+            <p className="rise mt-6 max-w-md [animation-delay:120ms] leading-relaxed text-taupe lg:mt-7">
               Since 1991, the weavers of Kampung Kuala Rajang have made Sarawak songket by hand, using reversible{" "}
               <i lang="ms">Teknik Tapuk</i> to finish the cloth as finely inside as out.
             </p>
-            <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm lg:mt-10 lg:gap-x-8">
+            <p className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm [animation-delay:120ms] lg:mt-10 lg:gap-x-8">
               <Link href="/shop" className="btn btn-primary px-6 lg:px-7">
                 Shop the collection
               </Link>
@@ -56,17 +72,19 @@ export default function HomePage() {
         <div
           role="img"
           aria-label="Maroon songket scattered with gold blossoms, one corner turned back to show a gold reverse with maroon blossoms"
-          className="relative aspect-4/5 bg-linen lg:aspect-auto"
+          className="relative aspect-4/5 overflow-hidden bg-linen lg:aspect-auto"
         >
-          <FoldedCloth
-            pattern="bunga-tabur"
-            ground="#43171F"
-            thread="#C9A562"
-            span={130}
-            fold={48}
-            animate
-            className="absolute inset-0"
-          />
+          <HeroDrift>
+            <FoldedCloth
+              pattern="bunga-tabur"
+              ground="#43171F"
+              thread="#C9A562"
+              span={130}
+              fold={48}
+              animate
+              className="absolute inset-0"
+            />
+          </HeroDrift>
         </div>
       </section>
 

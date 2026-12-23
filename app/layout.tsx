@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { BagDrawer } from "@/components/BagDrawer";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { BagProvider } from "@/context/BagContext";
 import "./globals.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only z-50 bg-silk px-4 py-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
           Skip to content
         </a>
+        <SmoothScroll />
         <BagProvider>
           <Header />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">

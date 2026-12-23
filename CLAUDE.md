@@ -38,6 +38,9 @@ components/
   PairingFeature.tsx       home spread that opens on the worn view
   TwoFaces.tsx             luar / dalam toggle
   Reveal.tsx               fade-up wrapper around useEditorialReveal
+  SmoothScroll.tsx         Lenis smooth wheel scrolling, mounted once in layout.tsx
+  HeroDrift.tsx            GSAP ScrollTrigger: hero cloth lags slightly as the page scrolls (home only)
+  react-bits/              components copied from reactbits.dev, unedited, with their licence. SplitText: hero heading
   ProductDetail.tsx        gallery + studio + purchase controls + mobile sticky bar
   BagDrawer.tsx, CheckoutForm.tsx   bag > checkout > done, all mock
 hooks/useEditorialReveal.ts one-time fade-up on scroll
@@ -113,7 +116,9 @@ Controls answer quickly; cloth and images move slowly.
 | `duration-800` | 800ms | `scale-[1.03]` image zoom on hover |
 | 900ms | in `globals.css` | reveal: opacity and 14px rise, once |
 
-Text calls to action use `.link-line` (line redraws on hover), navigation and titles use `.link-quiet` (line appears on hover), small inline controls use `.link`. Hover effects in `globals.css` sit inside `@media (hover: hover) and (pointer: fine)` (Tailwind's `hover:` already does this). Accordions open with `::details-content` where supported. The bag count pops (`.pop`, remounted by `key`). No springs. `prefers-reduced-motion` turns everything off.
+Text calls to action use `.link-line` (line redraws on hover), navigation and titles use `.link-quiet` (line appears on hover), small inline controls use `.link`. Hover effects in `globals.css` sit inside `@media (hover: hover) and (pointer: fine)` (Tailwind's `hover:` already does this). Accordions open with `::details-content` where supported. The bag count pops (`.pop`, remounted by `key`). No springs. `prefers-reduced-motion` turns everything off, including Lenis, GSAP and SplitText.
+
+GSAP is imported only by home page components, so other pages do not download it. Prefer CSS and `Reveal`; use GSAP only for scroll-linked movement. New React Bits components go in `components/react-bits/` and must suit the quiet mood: no glitch, particle, cursor or bounce effects.
 
 Status labels and eyebrows use `.eyebrow` (11px tracked capitals). The availability badge has a square silk plate over pictures and none (`plain`) on the page.
 
