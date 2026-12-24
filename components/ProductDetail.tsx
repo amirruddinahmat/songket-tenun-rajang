@@ -24,7 +24,7 @@ export function ProductDetail({ product, children }: { product: Product; childre
   const add = () => addItem(product.id, thread.id, quantity);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16 xl:gap-20">
+    <div className="grid gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16 xl:gap-20">
       <section
         aria-label="Gallery"
         className="min-w-0 sm:max-lg:mx-auto sm:max-lg:w-[min(100%,calc((100dvh-22rem)*0.75))] lg:sticky lg:top-24 lg:w-[clamp(24rem,calc((100dvh-15rem)*0.75),min(52vw,42rem))] lg:self-start"
@@ -43,18 +43,18 @@ export function ProductDetail({ product, children }: { product: Product; childre
       <div>
         <AvailabilityBadge availability={product.availability} plain />
         <h1 className="mt-4 text-4xl leading-[1.08]">{product.name}</h1>
-        <p className="mt-3 text-taupe">{product.motif}</p>
-        <p className="mt-5 text-xl tabular-nums">{formatRM(product.price)}</p>
+        <p className="mt-2 text-taupe">{product.motif}</p>
+        <p className="mt-4 text-xl tabular-nums">{formatRM(product.price)}</p>
         <p className="mt-6 max-w-prose leading-relaxed text-taupe">{product.description}</p>
 
-        <div className="mt-8 space-y-7">
+        <div className="mt-8 space-y-8">
           <ThreadSelector threads={product.threads} value={thread} onChange={setThread} />
           <AttireStudio product={product} thread={thread} attire={attire} />
           <div>
-            <p className="mb-3 text-sm font-medium">Quantity</p>
+            <p className="mb-2 text-sm font-medium">Quantity</p>
             <QuantityStepper value={quantity} onChange={setQuantity} />
           </div>
-          <div className="grid gap-3">
+          <div className="grid gap-2">
             {/* below lg this action lives in the fixed bar */}
             <button type="button" className="btn btn-primary hidden lg:inline-flex" onClick={add}>
               Add to Bag

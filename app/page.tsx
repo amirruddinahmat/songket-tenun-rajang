@@ -66,7 +66,7 @@ export default function HomePage() {
   const [lead, ...others] = STORIES;
   return (
     <>
-      <div className="grid gap-2 lg:gap-3">
+      <div className="grid gap-2">
         {BANDS.map((band, i) => (
           <LookbookBand key={band.id} {...band} hero={i === 0} />
         ))}
@@ -97,7 +97,7 @@ export default function HomePage() {
       </section>
 
       <section id="warisan" aria-labelledby="warisan-title" className="bg-linen py-20 lg:py-28">
-        <div className="shell grid gap-14 lg:grid-cols-[3fr_2fr] lg:gap-24">
+        <div className="shell grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-24">
           <Reveal className="lg:sticky lg:top-28 lg:self-start">
             <TwoFaces />
           </Reveal>
@@ -114,7 +114,7 @@ export default function HomePage() {
               {CRAFT.map((c) => (
                 <Reveal key={c.title} className="py-8">
                   <h3 className="text-2xl">{c.title}</h3>
-                  <p className="mt-3 leading-relaxed text-taupe">{c.body}</p>
+                  <p className="mt-2 leading-relaxed text-taupe">{c.body}</p>
                 </Reveal>
               ))}
             </div>
@@ -126,7 +126,7 @@ export default function HomePage() {
         <h2 id="stories" className="text-2xl">
           Collector &amp; bridal stories
         </h2>
-        <div className="mt-10 grid gap-14 lg:mt-14 lg:grid-cols-[3fr_2fr] lg:gap-24">
+        <div className="mt-8 grid gap-12 lg:mt-12 lg:grid-cols-[3fr_2fr] lg:gap-24">
           <Reveal>
             <Story {...lead} large />
           </Reveal>

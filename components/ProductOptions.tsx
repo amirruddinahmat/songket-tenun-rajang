@@ -17,11 +17,11 @@ export function ThreadSelector({
   return (
     <fieldset>
       <legend className="text-sm font-medium">Thread colour</legend>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-2 flex flex-wrap gap-2">
         {threads.map((t) => (
           <label
             key={t.id}
-            className="press flex min-h-11 cursor-pointer items-center gap-2.5 border border-taupe/30 px-3.5 text-sm transition-[border-color,background-color,scale] duration-200 hover:border-forest has-checked:border-forest has-checked:bg-linen has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-forest"
+            className="press flex min-h-11 cursor-pointer items-center gap-2 border border-taupe/30 px-4 text-sm transition-[border-color,background-color,scale] duration-200 hover:border-forest has-checked:border-forest has-checked:bg-linen has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-forest"
           >
             <input
               type="radio"

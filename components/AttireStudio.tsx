@@ -49,12 +49,12 @@ export function LookToggle({ product, attire }: Props) {
   const looks = looksFor(product);
   if (looks.length < 2) return null;
   return (
-    <fieldset className="absolute top-0 left-0 flex bg-silk/85 px-1.5 text-xs">
+    <fieldset className="absolute top-0 left-0 flex bg-silk/85 px-1 text-xs">
       <legend className="sr-only">Styling image</legend>
       {looks.map((l) => (
         <label
           key={l.id}
-          className={`relative flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-2.5 text-taupe has-checked:text-ink ${focusRing}`}
+          className={`relative flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-2 text-taupe has-checked:text-ink ${focusRing}`}
         >
           <input
             type="radio"
@@ -65,7 +65,7 @@ export function LookToggle({ product, attire }: Props) {
             onChange={() => attire.setLook(l.id)}
           />
           <span
-            className={`border-b pb-0.5 transition-colors duration-200 ease-atelier ${attire.look === l.id ? "border-gold" : "border-transparent"}`}
+            className={`border-b pb-1 transition-colors duration-200 ease-atelier ${attire.look === l.id ? "border-gold" : "border-transparent"}`}
           >
             {l.short}
           </span>
@@ -81,7 +81,7 @@ export function PairingPalette({ product, attire }: Props) {
   return (
     <fieldset className="mt-2 flex flex-wrap items-center">
       <legend className="sr-only">Fabric tones that pair well</legend>
-      <span aria-hidden="true" className="mr-3 w-full text-xs text-taupe sm:w-auto">
+      <span aria-hidden="true" className="mr-2 w-full text-xs text-taupe sm:w-auto">
         Pairs with <span className="text-ink">{attire.tone === "Custom" ? attire.hex : attire.tone}</span>
       </span>
       <span className="-ml-2 flex sm:ml-auto">
@@ -113,7 +113,7 @@ export function PairingPalette({ product, attire }: Props) {
 export function AttireStudio({ product, attire, thread }: Props & { thread: ThreadOption }) {
   const name = useId();
   return (
-    <section aria-labelledby={`${name}h`} className="border-y border-gold/30 py-7">
+    <section aria-labelledby={`${name}h`}>
       <h2 id={`${name}h`} className="text-2xl leading-tight">
         Attire &amp; Colour Pairing Studio
       </h2>
@@ -123,7 +123,7 @@ export function AttireStudio({ product, attire, thread }: Props & { thread: Thre
       <div
         role="img"
         aria-label={`${attire.tone === "Custom" ? `Custom tone ${attire.hex}` : attire.tone} fabric beside ${product.name} in ${thread.name}`}
-        className="mt-5 grid h-28 grid-cols-2 overflow-clip border border-ink/10"
+        className="mt-4 grid h-28 grid-cols-2 overflow-clip border border-ink/10"
       >
         <span className="transition-colors duration-500 ease-atelier" style={{ background: attire.hex }} />
         <span className="relative overflow-clip">
@@ -135,7 +135,7 @@ export function AttireStudio({ product, attire, thread }: Props & { thread: Thre
         {product.attire.map((s) => (
           <label
             key={s.hex}
-            className={`relative flex min-h-14 cursor-pointer items-center gap-3 text-sm leading-tight ${focusRing}`}
+            className={`relative flex min-h-14 cursor-pointer items-center gap-2 text-sm leading-tight ${focusRing}`}
           >
             <input
               type="radio"
@@ -151,7 +151,7 @@ export function AttireStudio({ product, attire, thread }: Props & { thread: Thre
             />
             <span>
               {s.name}
-              {s.pick && <span className="mt-0.5 block text-xs text-taupe italic">Atelier Pick</span>}
+              {s.pick && <span className="mt-1 block text-xs text-taupe italic">Atelier Pick</span>}
             </span>
           </label>
         ))}
@@ -161,7 +161,7 @@ export function AttireStudio({ product, attire, thread }: Props & { thread: Thre
           </span>
           <span aria-hidden="true">
             Your own tone
-            {attire.tone === "Custom" && <span className="mt-0.5 block text-xs text-taupe tabular-nums">{attire.hex}</span>}
+            {attire.tone === "Custom" && <span className="mt-1 block text-xs text-taupe tabular-nums">{attire.hex}</span>}
           </span>
         </div>
       </fieldset>

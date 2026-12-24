@@ -34,7 +34,7 @@ export function Header() {
 
   return (
     <>
-      <p className="on-dark bg-forest px-4 py-2.5 text-center text-xs leading-relaxed tracking-[0.02em] text-silk">
+      <p className="on-dark bg-forest px-4 py-2 text-center text-xs leading-relaxed tracking-[0.02em] text-silk">
         <span className="sm:hidden">Complimentary insured courier above RM&nbsp;1,500</span>
         <span className="max-sm:hidden">
           Complimentary insured courier across Semenanjung, Sabah &amp; Sarawak on orders above RM&nbsp;1,500
@@ -48,7 +48,7 @@ export function Header() {
         <div className="shell flex h-20 items-center justify-between gap-1 lg:gap-4">
           <button
             type="button"
-            className={`${button} -ml-2.5 lg:hidden`}
+            className={`${button} -ml-2 lg:hidden`}
             aria-label="Open menu"
             aria-haspopup="dialog"
             aria-expanded={menu}
@@ -64,12 +64,12 @@ export function Header() {
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex gap-4 text-[0.8125rem] xl:gap-7">
+            <ul className="flex gap-4 text-[0.8125rem] xl:gap-6">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="block py-3 whitespace-nowrap"
+                    className="block py-4 whitespace-nowrap"
                   >
                     <span className="link-quiet">{l.label}</span>
                   </Link>
@@ -78,7 +78,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="-mr-2.5 flex">
+          <div className="-mr-2 flex">
             <button
               type="button"
               className={button}
@@ -118,7 +118,7 @@ export function Header() {
       </header>
 
       <Sheet open={menu} onClose={() => setMenu(false)} label="Menu" side="left">
-        <div className="flex h-full flex-col overflow-y-auto px-6 py-3">
+        <div className="flex h-full flex-col overflow-y-auto px-6 py-4">
           <div className="flex justify-end">
             <CloseButton onClick={() => setMenu(false)} label="Close menu" />
           </div>

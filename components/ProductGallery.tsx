@@ -106,7 +106,7 @@ export function ProductGallery({ product, thread, index, onIndexChange, attire, 
         onIndexChange(wrap(index + step));
       }}
       className={`group/arrow absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center transition-opacity duration-200 ease-atelier ${
-        step < 0 ? "left-1.5" : "right-1.5"
+        step < 0 ? "left-1" : "right-1"
       } ${
         href
           ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/frame:opacity-100 [@media(hover:hover)]:group-hover/frame:opacity-100"
@@ -152,7 +152,7 @@ export function ProductGallery({ product, thread, index, onIndexChange, attire, 
       </div>
 
       {href ? (
-        <div aria-hidden="true" className="mt-2 flex gap-1.5">
+        <div aria-hidden="true" className="mt-2 flex gap-2">
           {VIEWS.map((v, i) => (
             <span
               key={v.id}
@@ -161,7 +161,7 @@ export function ProductGallery({ product, thread, index, onIndexChange, attire, 
           ))}
         </div>
       ) : (
-        <div className="mt-3 flex gap-3">
+        <div className="mt-2 flex gap-2">
           {VIEWS.map((v, i) => (
             <button
               key={v.id}

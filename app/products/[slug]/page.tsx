@@ -55,9 +55,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </nav>
 
       <ProductDetail key={product.id} product={product}>
-        <div className="mt-10 border-t border-gold/30">
+        <div className="mt-8 border-t border-gold/30">
           <Accordion title="Weave & 30 Sifir Specs" open>
-            <dl className="grid grid-cols-[7rem_1fr] gap-y-2.5">
+            <dl className="grid grid-cols-[7rem_1fr] gap-y-2">
               {specs.map(([term, value]) => (
                 <div key={term} className="contents">
                   <dt>{term}</dt>
@@ -65,7 +65,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                 </div>
               ))}
             </dl>
-            <p className="mt-5">
+            <p className="mt-4">
               30 Sifir Khas is our thread-counting method. The weaver counts and lifts the threads for every row by hand to place the
               motif.
               {product.reversible && " This piece is finished on both faces, so it can be worn with either side showing."}
@@ -87,7 +87,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                 ? `This piece is woven after you order. Please allow ${product.leadTime?.toLowerCase()} before dispatch.`
                 : `This piece is in stock.${product.leadTime ? ` If it sells before you order, a new one takes ${product.leadTime.toLowerCase()} to weave.` : ""}`}
             </p>
-            <p className="mt-3 tabular-nums">
+            <p className="mt-4 tabular-nums">
               Every parcel travels by insured courier. Delivery is complimentary across Semenanjung, Sabah and Sarawak on orders above{" "}
               {formatRM(FREE_SHIPPING_THRESHOLD)}; below that, the fee is shown at checkout.
             </p>
@@ -96,7 +96,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </ProductDetail>
 
       <section aria-labelledby="more" className="mt-20 border-t border-gold/30 pt-20 lg:mt-28 lg:pt-28">
-        <h2 id="more" className="mb-10 text-4xl">
+        <h2 id="more" className="mb-8 text-4xl">
           More from the loom
         </h2>
         <ProductGrid products={others} />

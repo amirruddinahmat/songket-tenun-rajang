@@ -42,7 +42,7 @@ export function LookbookBand({ id, look, crop, eyebrow, title, href, cta, hero =
       {hero && <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-ink/75 via-ink/55 to-transparent" />}
       <div className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ink/70 via-ink/40 to-transparent" />
       <div className="absolute inset-0 bg-radial-[at_0%_80%] from-ink/60 to-transparent to-60%" />
-      <div className="shell relative pt-40 pb-10 lg:pb-16">
+      <div className="shell relative pt-40 pb-12 lg:pb-16">
         <Reveal className={rise}>
           <p className="eyebrow">{eyebrow}</p>
         </Reveal>
@@ -53,7 +53,7 @@ export function LookbookBand({ id, look, crop, eyebrow, title, href, cta, hero =
         </Reveal>
         <Reveal
           delay={240}
-          className={`${rise} mt-5 flex flex-wrap items-center justify-between gap-x-8 text-sm [animation-delay:240ms]`}
+          className={`${rise} mt-6 flex flex-wrap items-center justify-between gap-x-8 text-sm [animation-delay:240ms]`}
         >
           <Link href={href} className="inline-flex min-h-11 items-center">
             <span className="link-line">{cta}</span>
