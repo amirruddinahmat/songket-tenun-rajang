@@ -14,7 +14,7 @@ const BANDS = [
     id: "band-sampin",
     look: lookOf("str-001"),
     crop: "lg:object-[50%_45%]",
-    eyebrow: "Est. 1991 · Belawai, Mukah",
+    eyebrow: "Est. 1991 · Belawai, Tanjung Manis",
     title: "Woven to be worn on both sides",
     href: "/shop",
     cta: "Shop the collection",
