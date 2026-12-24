@@ -13,6 +13,7 @@ const BANDS = [
   {
     id: "band-sampin",
     look: lookOf("str-001"),
+    crop: "lg:object-[50%_45%]",
     eyebrow: "Est. 1991 · Belawai, Mukah",
     title: "Woven to be worn on both sides",
     href: "/shop",
@@ -21,6 +22,7 @@ const BANDS = [
   {
     id: "band-kain-sarung",
     look: lookOf("str-002"),
+    crop: "lg:object-[50%_70%]",
     eyebrow: "Kain Sarung",
     title: "Blossoms counted thread by thread",
     href: "/shop?category=kain-sarung",
@@ -29,6 +31,7 @@ const BANDS = [
   {
     id: "band-selendang",
     look: lookOf("str-003"),
+    crop: "lg:object-[50%_25%]",
     eyebrow: "Selendang",
     title: "Songket, carried over one shoulder",
     href: "/shop?category=selendang",

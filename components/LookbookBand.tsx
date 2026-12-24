@@ -7,6 +7,8 @@ import { Reveal } from "./Reveal";
 interface Props {
   id: string;
   look: ReturnType<typeof looksFor>[number];
+  /** Lower object-position for wide screens, where object-top would cut off the songket */
+  crop: string;
   eyebrow: string;
   title: string;
   href: string;
@@ -16,7 +18,7 @@ interface Props {
 }
 
 /** Full-bleed editorial photograph with a bottom-left lockup (home page) */
-export function LookbookBand({ id, look, eyebrow, title, href, cta, hero = false }: Props) {
+export function LookbookBand({ id, look, crop, eyebrow, title, href, cta, hero = false }: Props) {
   const Heading = hero ? "h1" : "h2";
   const rise = hero ? "rise" : "";
   return (
@@ -34,7 +36,7 @@ export function LookbookBand({ id, look, eyebrow, title, href, cta, hero = false
           sizes="100vw"
           preload={hero}
           fetchPriority={hero ? "high" : undefined}
-          className="object-cover object-top transition-transform duration-900 ease-atelier motion-safe:group-hover:scale-[1.03]"
+          className={`object-cover object-top transition-transform duration-900 ease-atelier motion-safe:group-hover:scale-[1.03] ${crop}`}
         />
       </HeroDrift>
       {hero && <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-ink/75 via-ink/55 to-transparent" />}
