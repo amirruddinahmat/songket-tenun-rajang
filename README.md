@@ -1,6 +1,6 @@
 # Songket Tenun Rajang
 
-Storefront for a heritage Sarawakian handloom house in Kampung Kuala Rajang, Belawai, Mukah.
+Storefront for a heritage Sarawakian handloom house in Kampung Kuala Rajang, Belawai, Tanjung Manis.
 Next.js (App Router), TypeScript and Tailwind CSS, exported as a static site.
 
 Live at https://amirruddinahmat.github.io/songket-tenun-rajang/

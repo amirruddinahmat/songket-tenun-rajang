@@ -15,7 +15,7 @@ export function Footer() {
         <div>
           <h2 className="text-xl">Kampung Kuala Rajang</h2>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-silk/75">
-            Our workshop is in Belawai, Mukah, where the Rajang meets the sea. We have woven songket by hand here since 1991.
+            Our workshop is in Belawai, Tanjung Manis, where the Rajang meets the sea. We have woven songket by hand here since 1991.
           </p>
           <Link href="/#warisan" className="link-line mt-4 inline-block text-sm">
             Read the workshop story
