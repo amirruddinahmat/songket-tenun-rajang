@@ -107,7 +107,7 @@ export default function HomePage() {
                 Warisan Kampung Kuala Rajang
               </h2>
               <p className="mt-6 max-w-prose leading-relaxed text-taupe">
-                Our looms stand in Belawai, Mukah, on the Melanau coast of Sarawak. The work is slow, and most of it is arithmetic.
+                Our looms stand in Belawai, Tanjung Manis, on the Melanau coast of Sarawak. The work is slow, and most of it is arithmetic.
               </p>
             </Reveal>
             <div className="mt-12 max-w-prose divide-y divide-gold/30 border-t border-gold/30">

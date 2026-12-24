@@ -19,7 +19,7 @@ const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin
 export const metadata: Metadata = {
   title: { default: "Songket Tenun Rajang | Handwoven Sarawak songket", template: "%s | Songket Tenun Rajang" },
   description:
-    "Heirloom Melanau-Sarawak songket, handwoven in Kampung Kuala Rajang, Belawai, Mukah since 1991. Sampin, kain sarung, selendang and bridal sets.",
+    "Heirloom Melanau-Sarawak songket, handwoven in Kampung Kuala Rajang, Belawai, Tanjung Manis since 1991. Sampin, kain sarung, selendang and bridal sets.",
 };
 
 export const viewport: Viewport = { themeColor: "#1F2D2A" };
