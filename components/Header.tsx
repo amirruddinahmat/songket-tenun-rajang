@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { useBag } from "@/context/BagContext";
 import { NAV_LINKS } from "@/lib/nav";
@@ -23,7 +24,9 @@ const onScroll = (notify: () => void) => {
 };
 
 export function Header() {
-  const scrolled = useSyncExternalStore(onScroll, () => window.scrollY > 24, () => false);
+  const scrolled = useSyncExternalStore(onScroll, () => window.scrollY > 60, () => false);
+  // the home page opens on a photograph that runs under the header
+  const overPhoto = usePathname() === "/" && !scrolled;
   const { count, openBag, isOpen } = useBag();
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
@@ -38,9 +41,9 @@ export function Header() {
         </span>
       </p>
       <header
-        className={`sticky top-0 z-30 border-b transition-colors duration-300 ease-atelier ${
+        className={`sticky top-0 z-30 border-b transition-colors duration-400 ease-atelier ${
           scrolled ? "border-gold/30 bg-silk/95 backdrop-blur-sm" : "border-transparent bg-transparent"
-        }`}
+        } ${overPhoto ? "on-dark text-silk" : "text-ink"}`}
       >
         <div className="shell flex h-20 items-center justify-between gap-1 lg:gap-4">
           <button

@@ -1,13 +1,40 @@
 import Link from "next/link";
-import { FoldedCloth } from "@/components/FoldedCloth";
-import { HeroDrift } from "@/components/HeroDrift";
+import { LookbookBand } from "@/components/LookbookBand";
 import { LookbookGrid } from "@/components/ProductCard";
 import { PairingFeature } from "@/components/PairingFeature";
 import { Reveal } from "@/components/Reveal";
 import { TwoFaces } from "@/components/TwoFaces";
-import SplitText from "@/components/react-bits/SplitText";
 import { STORIES } from "@/data/content";
-import { getProductById } from "@/data/products";
+import { getProductById, looksFor } from "@/data/products";
+
+const lookOf = (id: string) => looksFor(getProductById(id)!)[0];
+
+const BANDS = [
+  {
+    id: "band-sampin",
+    look: lookOf("str-001"),
+    eyebrow: "Est. 1991 · Belawai, Mukah",
+    title: "Woven to be worn on both sides",
+    href: "/shop",
+    cta: "Shop the collection",
+  },
+  {
+    id: "band-kain-sarung",
+    look: lookOf("str-002"),
+    eyebrow: "Kain Sarung",
+    title: "Blossoms counted thread by thread",
+    href: "/shop?category=kain-sarung",
+    cta: "View kain sarung",
+  },
+  {
+    id: "band-selendang",
+    look: lookOf("str-003"),
+    eyebrow: "Selendang",
+    title: "Songket, carried over one shoulder",
+    href: "/shop?category=selendang",
+    cta: "View selendang",
+  },
+];
 
 const CRAFT = [
   {
@@ -36,57 +63,11 @@ export default function HomePage() {
   const [lead, ...others] = STORIES;
   return (
     <>
-      <section className="grid lg:min-h-[min(54rem,calc(100dvh-7.5rem))] lg:grid-cols-[11fr_9fr]">
-        <div className="flex flex-col justify-between gap-12 px-[clamp(1.25rem,4vw,3rem)] pt-10 pb-14 lg:gap-16 lg:py-20 lg:pl-[max(clamp(1.25rem,4vw,3rem),calc(100%/1.1-39rem))]">
-          <p className="rise eyebrow text-taupe">Est. 1991 &middot; Belawai, Mukah</p>
-          <div className="max-w-xl">
-            {/* SplitText hides its text until it is ready to animate */}
-            <noscript>
-              <style>{".split-parent { visibility: visible !important }"}</style>
-            </noscript>
-            <SplitText
-              tag="h1"
-              text="Woven to be worn on both sides"
-              splitType="words"
-              effect="blur"
-              trigger="load"
-              delay={70}
-              duration={0.9}
-              textAlign="left"
-              className="text-[clamp(2.75rem,5vw,4.5rem)] leading-[1.04] tracking-[-0.015em]"
-            />
-            <p className="rise mt-6 max-w-md [animation-delay:120ms] leading-relaxed text-taupe lg:mt-7">
-              Since 1991, the weavers of Kampung Kuala Rajang have made Sarawak songket by hand, using reversible{" "}
-              <i lang="ms">Teknik Tapuk</i> to finish the cloth as finely inside as out.
-            </p>
-            <p className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm [animation-delay:120ms] lg:mt-10 lg:gap-x-8">
-              <Link href="/shop" className="btn btn-primary px-6 lg:px-7">
-                Shop the collection
-              </Link>
-              <Link href="#warisan" className="link-line">
-                Read about the craft
-              </Link>
-            </p>
-          </div>
-        </div>
-        <div
-          role="img"
-          aria-label="Maroon songket scattered with gold blossoms, one corner turned back to show a gold reverse with maroon blossoms"
-          className="relative aspect-4/5 overflow-hidden bg-linen lg:aspect-auto"
-        >
-          <HeroDrift>
-            <FoldedCloth
-              pattern="bunga-tabur"
-              ground="#43171F"
-              thread="#C9A562"
-              span={130}
-              fold={48}
-              animate
-              className="absolute inset-0"
-            />
-          </HeroDrift>
-        </div>
-      </section>
+      <div className="grid gap-2 lg:gap-3">
+        {BANDS.map((band, i) => (
+          <LookbookBand key={band.id} {...band} hero={i === 0} />
+        ))}
+      </div>
 
       <section aria-labelledby="collection" className="shell py-20 lg:py-28">
         <Reveal className="mb-12 grid gap-6 lg:mb-20 lg:grid-cols-5 lg:gap-x-16">
