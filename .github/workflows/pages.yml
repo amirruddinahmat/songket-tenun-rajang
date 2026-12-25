@@ -30,6 +30,8 @@ jobs:
         env:
           # optional repository variable; blank when unset, which lib/whatsapp.ts allows for
           NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER }}
+          # optional repository variable; blank when unset, and the footer then says the list opens soon
+          NEXT_PUBLIC_NEWSLETTER_ENDPOINT: ${{ vars.NEXT_PUBLIC_NEWSLETTER_ENDPOINT }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out
